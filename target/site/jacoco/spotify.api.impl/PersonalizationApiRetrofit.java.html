@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PersonalizationApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">PersonalizationApiRetrofit.java</span></div><h1>PersonalizationApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.PersonalizationApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.artists.ArtistFull;
+import spotify.models.paging.Paging;
+import spotify.models.tracks.TrackFull;
+import spotify.retrofit.services.PersonalizationService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.Map;
+
+public class PersonalizationApiRetrofit implements PersonalizationApi {
+<span class="fc" id="L23">    private final Logger logger = LoggerFactory.getLogger(PersonalizationApiRetrofit.class);</span>
+    private final String accessToken;
+    private final PersonalizationService personalizationService;
+
+    public PersonalizationApiRetrofit(final String accessToken) {
+<span class="fc" id="L28">        this(accessToken, RetrofitHttpServiceFactory.getPersonalizationService());</span>
+<span class="fc" id="L29">    }</span>
+
+<span class="fc" id="L31">    public PersonalizationApiRetrofit(final String accessToken, final PersonalizationService personalizationService) {</span>
+<span class="fc" id="L32">        this.accessToken = accessToken;</span>
+<span class="fc" id="L33">        this.personalizationService = personalizationService;</span>
+<span class="fc" id="L34">    }</span>
+
+    @Override
+    public Paging&lt;ArtistFull&gt; getTopArtists(Map&lt;String, String&gt; options) {
+<span class="fc" id="L38">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L40">        logger.trace(&quot;Constructing HTTP call to fetch top artists.&quot;);</span>
+<span class="fc" id="L41">        Call&lt;Paging&lt;ArtistFull&gt;&gt; httpCall = personalizationService.getTopArtists(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L44">            logger.info(&quot;Executing HTTP call to fetch top artists.&quot;);</span>
+<span class="fc" id="L45">            logger.debug(&quot;Fetching top artists with following values: {}.&quot;, options);</span>
+<span class="fc" id="L46">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L47">            Response&lt;Paging&lt;ArtistFull&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L49">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L51">            logger.info(&quot;Artists has been successfully fetched.&quot;);</span>
+<span class="fc" id="L52">            return response.body();</span>
+<span class="fc" id="L53">        } catch (IOException e) {</span>
+<span class="fc" id="L54">            logger.error(&quot;Fetching artists has failed.&quot;);</span>
+<span class="fc" id="L55">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;TrackFull&gt; getTopTracks(Map&lt;String, String&gt; options) {
+<span class="fc" id="L61">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L63">        logger.trace(&quot;Constructing HTTP call to fetch top tracks.&quot;);</span>
+<span class="fc" id="L64">        Call&lt;Paging&lt;TrackFull&gt;&gt; httpCall = personalizationService.getTopTracks(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L67">            logger.info(&quot;Executing HTTP call to fetch top tracks.&quot;);</span>
+<span class="fc" id="L68">            logger.debug(&quot;Fetching top tracks with following values: {}.&quot;, options);</span>
+<span class="fc" id="L69">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L70">            Response&lt;Paging&lt;TrackFull&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L72">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L74">            logger.info(&quot;Tracks has been successfully fetched.&quot;);</span>
+<span class="fc" id="L75">            return response.body();</span>
+<span class="fc" id="L76">        } catch (IOException e) {</span>
+<span class="fc" id="L77">            logger.error(&quot;Fetching tracks has failed.&quot;);</span>
+<span class="fc" id="L78">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

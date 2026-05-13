@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="spotify.api.impl.PlaylistApiRetrofitTest" time="0.609" tests="71" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-11\bin"/>
+    <property name="sun.java.command" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813 2026-05-13T16-41-43_765-jvmRun1 surefire1918498082728030864tmp surefire_04042247462900300180tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\madanmohan.g"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-11"/>
+    <property name="file.separator" value="\"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.29+8-LTS-387"/>
+    <property name="user.name" value="madanmohan.g"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="18.9"/>
+    <property name="maven.ext.class.path" value="D:\IntelliJ\IntelliJ IDEA 2026.1\plugins\maven\lib\intellij.maven.rt\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\MADANM~1.G\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2026.1"/>
+    <property name="java.version" value="11.0.29"/>
+    <property name="user.dir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-11\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk1.8.0_202\bin;C:\Program Files\Java\jdk-17\bin;C:\Program Files\Java\jdk-10.0.2\bin;C:\Program Files\Java\jdk-21\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;D:\Training\Oracle_Module\app\oracle\product\11.2.0\server\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Tools\sonarqube-25.10.0.114319\bin;C:\Tools\sonar-scanner-7.3.0.5189-windows-x64\bin;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;D:\Softwares\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Us;C:\apache-maven-3.9.15\bin;C:\Users\madanmohan.g\.local\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;C:\Users\madanmohan.g\AppData\Roaming\npm;C:\Users\madanmohan.g\bin;D:\IntelliJ\IntelliJ IDEA 2026.1\bin;D:\PyCharm 2026.1\bin;;."/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vm.version" value="11.0.29+8-LTS-387"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.class.version" value="55.0"/>
+  </properties>
+  <testcase name="uploadCoverImageToPlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.276">
+    <system-out><![CDATA[2423 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistsThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.012">
+    <system-out><![CDATA[2437 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch current user's playlists.
+2438 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2439 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.007">
+    <system-out><![CDATA[2447 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist.
+2447 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2448 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsSetsSnapshotIdToNullWhenSnapshotIsEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.012">
+    <system-out><![CDATA[2459 [main] WARN  spotify.api.impl.PlaylistApiRetrofit  - An empty snapshot id was passed in. The snapshot id has now been set to NULL.
+2460 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to reorder items of a playlist.
+2460 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully reordered.
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistCoverImagesReturnsListOfImagesWhenSuccessful" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2464 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist cover images.
+2464 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist cover images have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="getUserPlaylistsUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2467 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2467 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a user's playlists.
+2467 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2469 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2470 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist.
+2470 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="getUserPlaylistsThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2474 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a user's playlists.
+2474 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to fetch playlists has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2479 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to reorder items of a playlist.
+2480 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully reordered.
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistsUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2484 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2484 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch current user's playlists.
+2484 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2489 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id is empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistCoverImagesExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2493 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist cover images.
+2493 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist cover images have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.006">
+    <system-out><![CDATA[2500 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to replace items of a playlist.
+2500 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 400.
+2500 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistThrowsIllegalArgumentExceptionWhenBase64EncodedJpegImageIsEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2505 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistTracksThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2510 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch tracks of a playlist.
+2510 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to fetch tracks has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2516 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist.
+2516 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2520 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to remove items from a playlist.
+2521 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Items have been successfully removed from the playlist
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsIllegalArgumentExceptionWhenNameIsEmptyInsideRequestBody" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.006">
+    <system-out><![CDATA[2527 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2532 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id can not be empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistCoverImagesUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2535 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist cover images.
+2535 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist cover images have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistsExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2539 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch current user's playlists.
+2539 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2543 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to replace items of a playlist.
+2544 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to replace a playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.006">
+    <system-out><![CDATA[2549 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to create a playlist.
+2549 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 400.
+2550 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2555 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to replace items of a playlist.
+2555 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2555 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully replaced.
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsThrowsIllegalArgumentExceptionWhenPlaylistIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2560 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id can not be empty!
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2563 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to upload a cover image to a playlist.
+2563 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to upload cover image.
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsIllegalArgumentExceptionWhenUserIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2567 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2571 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to remove items from a playlist.
+2571 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2573 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistsThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2576 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch current user's playlists.
+2576 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to fetch playlists has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2579 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to reorder items of a playlist.
+2579 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully reordered.
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistThrowsIllegalArgumentExceptionWhenBase64EncodedJpegImageIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2583 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsThrowsIllegalArgumentExceptionWhenPlaylistIdEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2586 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id can not be empty!
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2590 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to remove items from a playlist.
+2590 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Items have been successfully removed from the playlist
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToPlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2595 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to add items to a playlist.
+2595 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to add items to the playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2600 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to remove items from a playlist.
+2600 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to remove items from playlist has failed
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsThrowsIllegalArgumentExceptionWhenPlaylistIdEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2603 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id is empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistReturnsPlaylistFullWhenSuccessful" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2607 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist.
+2607 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsThrowsIllegalArgumentExceptionWhenPlaylistIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2612 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id is empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getUserPlaylistsThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2616 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a user's playlists.
+2616 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2617 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2620 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to create a playlist.
+2620 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2620 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully created.
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2625 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id is empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistTracksUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.018">
+    <system-out><![CDATA[2643 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2644 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch tracks of a playlist.
+2644 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Tracks has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="deleteItemsFromPlaylistSetsSnapshotIdToNullWhenSnapshotIdIsEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2648 [main] WARN  spotify.api.impl.PlaylistApiRetrofit  - An empty snapshot id was passed in. The snapshot id has now been set to NULL.
+2648 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to remove items from a playlist.
+2648 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Items have been successfully removed from the playlist
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistsReturnsPlaylistSimplifiedPagingWhenSuccessful" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2652 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch current user's playlists.
+2652 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="getUserPlaylistsExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2654 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a user's playlists.
+2654 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2658 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to update a playlist.
+2658 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to update a playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsIllegalArgumentExceptionWhenUserIdIsEmptry" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2662 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2666 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to update a playlist.
+2666 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully updated.
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistTracksThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2671 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch tracks of a playlist.
+2672 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2672 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistTracksExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2676 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch tracks of a playlist.
+2676 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Tracks has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[2679 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to upload a cover image to a playlist.
+2679 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 202. Actual status code: 200.
+2679 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Cover image has been accepted by Spotify
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToPlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2681 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to add items to a playlist.
+2681 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 400.
+2682 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2684 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to update a playlist.
+2684 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully updated.
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdEmpty" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2687 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Playlist id can not be empty!
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistThrowsIllegalArgumentExceptionWhenPlaylistIdIsNull" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2691 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2695 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist.
+2695 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to fetch playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="updatePlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2699 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to update a playlist.
+2699 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2699 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToPlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2703 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to add items to a playlist.
+2703 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2703 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Items have been successfully added to the playlist
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistCoverImagesThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2708 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist cover images.
+2708 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2708 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2711 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to upload a cover image to a playlist.
+2711 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 202. Actual status code: 200.
+2711 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Cover image has been accepted by Spotify
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2715 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to reorder items of a playlist.
+2716 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2717 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getUserPlaylistsReturnsPlaylistSimplifiedPagingWhenSuccessful" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2720 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a user's playlists.
+2720 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlists have been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToPlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2724 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to add items to a playlist.
+2724 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2724 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Items have been successfully added to the playlist
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistTracksReturnsPlaylistTrackPagingCallWhenSuccessful" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2727 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch tracks of a playlist.
+2727 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Tracks has been successfully fetched
+]]></system-out>
+  </testcase>
+  <testcase name="uploadCoverImageToPlaylistThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2731 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to upload a cover image to a playlist.
+2731 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 202. Actual status code: 400.
+2732 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getPlaylistCoverImagesThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2735 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to fetch a playlist cover images.
+2735 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to fetch playlist cover images has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="reorderPlaylistItemsThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2738 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to reorder items of a playlist.
+2738 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to reorder a playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsIllegalArgumentExceptionWhenNameIsNullInsideRequestBody" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2744 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - Required parameters are empty!
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2748 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to create a playlist.
+2748 [main] ERROR spotify.api.impl.PlaylistApiRetrofit  - HTTP request to create a playlist has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="replacePlaylistItemsExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2751 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to replace items of a playlist.
+2752 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2752 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully replaced.
+]]></system-out>
+  </testcase>
+  <testcase name="createPlaylistExecutesHttpCall" classname="spotify.api.impl.PlaylistApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2756 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Executing HTTP call to create a playlist.
+2756 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 201. Actual status code: 200.
+2756 [main] INFO  spotify.api.impl.PlaylistApiRetrofit  - Playlist has been successfully created.
+]]></system-out>
+  </testcase>
+</testsuite>

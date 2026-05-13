@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthorizationRefreshToken.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.authorization</a> &gt; <span class="el_source">AuthorizationRefreshToken.java</span></div><h1>AuthorizationRefreshToken.java</h1><pre class="source lang-java linenums">package spotify.api.authorization;
+
+import okhttp3.Credentials;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.GrantType;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.exceptions.SpotifyAuthorizationFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.authorization.AuthorizationCodeFlowTokenResponse;
+import spotify.retrofit.services.AuthorizationCodeFlowService;
+import spotify.utils.LoggingUtil;
+
+import java.io.IOException;
+
+/**
+ * This class is used to refresh the access token.
+ * &lt;p&gt;
+ * For more information see: @see &lt;a href=&quot;https://developer.spotify.com/documentation/general/guides/authorization-guide/#authorization-code-flow&quot;&gt;Authorization Code Flow&lt;/a&gt;
+ *
+ * @author Jiankai Zheng (jk.zheng@hotmail.com)
+ * @since 1.0.0
+ */
+public class AuthorizationRefreshToken {
+<span class="pc" id="L27">    private final Logger logger = LoggerFactory.getLogger(AuthorizationRefreshToken.class);</span>
+    private final AuthorizationCodeFlowService authorizationCodeFlowService;
+
+<span class="nc" id="L30">    public AuthorizationRefreshToken() {</span>
+<span class="nc" id="L31">        this.authorizationCodeFlowService = RetrofitHttpServiceFactory.getAuthorizationCodeFlowService();</span>
+<span class="nc" id="L32">    }</span>
+
+<span class="fc" id="L34">    public AuthorizationRefreshToken(AuthorizationCodeFlowService authorizationCodeFlowService) {</span>
+<span class="fc" id="L35">        this.authorizationCodeFlowService = authorizationCodeFlowService;</span>
+<span class="fc" id="L36">    }</span>
+
+    /**
+     * Makes a request to the Spotify API to refresh the access token.
+     *
+     * @param clientId     the client id
+     * @param clientSecret the client secret
+     * @param refreshToken the refresh token
+     * @return Object containing the new access and refresh token
+     */
+    public AuthorizationCodeFlowTokenResponse refreshAccessToken(String clientId, String clientSecret, String refreshToken) {
+<span class="fc" id="L47">        logger.trace(&quot;Encoding client id and secret to base 64.&quot;);</span>
+<span class="fc" id="L48">        final String base64EncodedBasicAuth = Credentials.basic(clientId, clientSecret);</span>
+
+<span class="fc" id="L50">        logger.trace(&quot;Constructing HTTP call to refresh the access token.&quot;);</span>
+<span class="fc" id="L51">        final Call&lt;AuthorizationCodeFlowTokenResponse&gt; httpCall = authorizationCodeFlowService</span>
+<span class="fc" id="L52">                .refreshAccessToken(</span>
+                        base64EncodedBasicAuth,
+                        refreshToken,
+                        GrantType.REFRESH_TOKEN);
+
+        try {
+<span class="fc" id="L58">            logger.info(&quot;Executing HTTP call to refresh the access token.&quot;);</span>
+<span class="fc" id="L59">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L60">            final Response&lt;AuthorizationCodeFlowTokenResponse&gt; response = httpCall.execute();</span>
+
+<span class="fc bfc" id="L62" title="All 2 branches covered.">            if (response.body() == null) {</span>
+<span class="fc" id="L63">                logger.error(&quot;Spotify has returned empty response body. This may mean the given credentials are invalid.&quot;);</span>
+<span class="fc" id="L64">                throw new SpotifyAuthorizationFailedException(&quot;Refreshing the access token with the given credentials has failed!&quot;);</span>
+            }
+
+<span class="fc" id="L67">            logger.info(&quot;Access token has been successfully refreshed.&quot;);</span>
+<span class="fc" id="L68">            return response.body();</span>
+<span class="fc" id="L69">        } catch (IOException e) {</span>
+<span class="fc" id="L70">            logger.error(&quot;HTTP request to refresh the access token has failed.&quot;);</span>
+<span class="fc" id="L71">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

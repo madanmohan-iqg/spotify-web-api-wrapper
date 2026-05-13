@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SpotifyApi.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.spotify</a> &gt; <span class="el_source">SpotifyApi.java</span></div><h1>SpotifyApi.java</h1><pre class="source lang-java linenums">package spotify.api.spotify;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import spotify.api.enums.AlbumType;
+import spotify.api.enums.EntityType;
+import spotify.api.enums.QueryType;
+import spotify.api.enums.RepeatType;
+import spotify.api.impl.*;
+import spotify.api.interfaces.*;
+import spotify.models.albums.*;
+import spotify.models.artists.ArtistFull;
+import spotify.models.artists.ArtistFullCollection;
+import spotify.models.audio.AudioAnalysis;
+import spotify.models.audio.AudioFeatures;
+import spotify.models.audio.AudioFeaturesCollection;
+import spotify.models.categories.CategoryFull;
+import spotify.models.categories.CategoryFullPaging;
+import spotify.models.episodes.EpisodeFull;
+import spotify.models.episodes.EpisodeFullCollection;
+import spotify.models.episodes.EpisodeSimplified;
+import spotify.models.generic.Image;
+import spotify.models.markets.MarketFull;
+import spotify.models.paging.CursorBasedPaging;
+import spotify.models.paging.Paging;
+import spotify.models.players.CurrentlyPlayingObject;
+import spotify.models.players.DeviceCollection;
+import spotify.models.players.PlayHistory;
+import spotify.models.players.PlayingContext;
+import spotify.models.players.requests.ChangePlaybackStateRequestBody;
+import spotify.models.players.requests.TransferPlaybackRequestBody;
+import spotify.models.playlists.*;
+import spotify.models.playlists.requests.CreateUpdatePlaylistRequestBody;
+import spotify.models.playlists.requests.DeleteItemsPlaylistRequestBody;
+import spotify.models.playlists.requests.ReorderPlaylistItemsRequestBody;
+import spotify.models.recommendations.RecommendationCollection;
+import spotify.models.search.SearchQueryResult;
+import spotify.models.shows.SavedShowSimplified;
+import spotify.models.shows.ShowFull;
+import spotify.models.shows.ShowSimplifiedCollection;
+import spotify.models.tracks.SavedTrackFull;
+import spotify.models.tracks.TrackFull;
+import spotify.models.tracks.TrackFullCollection;
+import spotify.models.tracks.TrackSimplified;
+import spotify.models.users.User;
+
+import java.util.List;
+import java.util.Map;
+
+
+public class SpotifyApi {
+<span class="fc" id="L52">    private final Logger logger = LoggerFactory.getLogger(SpotifyApi.class);</span>
+    private TrackApi trackApi;
+    private AlbumApi albumApi;
+    private UserApi userApi;
+    private EpisodeApi episodeApi;
+    private ShowApi showApi;
+    private ArtistApi artistApi;
+    private BrowseApi browseApi;
+    private FollowApi followApi;
+    private LibraryApi libraryApi;
+    private PlaylistApi playlistApi;
+    private PersonalizationApi personalizationApi;
+    private PlayerApi playerApi;
+    private SearchApi searchApi;
+    private MarketApi marketApi;
+
+<span class="fc" id="L68">    public SpotifyApi(final String accessToken) {</span>
+<span class="fc" id="L69">        this.setup(accessToken);</span>
+<span class="fc" id="L70">    }</span>
+
+    public void setApis(TrackApi trackApi, AlbumApi albumApi) {
+<span class="nc" id="L73">        this.trackApi = trackApi;</span>
+<span class="nc" id="L74">        this.albumApi = albumApi;</span>
+<span class="nc" id="L75">    }</span>
+
+    public TrackFull getTrack(String trackId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L78">        logger.info(&quot;Requesting a track with id {}.&quot;, trackId);</span>
+<span class="fc" id="L79">        return trackApi.getTrack(trackId, options);</span>
+    }
+
+    public TrackFullCollection getTracks(List&lt;String&gt; listOfTrackIds, Map&lt;String, String&gt; options) {
+<span class="nc" id="L83">        logger.info(&quot;Requesting a list of tracks.&quot;);</span>
+<span class="nc" id="L84">        return trackApi.getTracks(listOfTrackIds, options);</span>
+    }
+
+    public AudioFeatures getTrackAudioFeatures(String trackId) {
+<span class="nc" id="L88">        logger.info(&quot;Requesting track audio features with id {}.&quot;, trackId);</span>
+<span class="nc" id="L89">        return trackApi.getTrackAudioFeatures(trackId);</span>
+    }
+
+    public AudioFeaturesCollection getTracksAudioFeatures(List&lt;String&gt; listOfTrackIds) {
+<span class="nc" id="L93">        logger.info(&quot;Requesting multiple track audio features.&quot;);</span>
+<span class="nc" id="L94">        return trackApi.getTracksAudioFeatures(listOfTrackIds);</span>
+    }
+
+    public AudioAnalysis getTrackAudioAnalysis(String trackId) {
+<span class="nc" id="L98">        logger.info(&quot;Requesting audio analysis of track id {}&quot;, trackId);</span>
+<span class="nc" id="L99">        return trackApi.getTrackAudioAnalysis(trackId);</span>
+    }
+
+    public AlbumFull getAlbum(String albumId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L103">        logger.info(&quot;Requesting an album with id {}.&quot;, albumId);</span>
+<span class="nc" id="L104">        return albumApi.getAlbum(albumId, options);</span>
+    }
+
+    public MarketFull getMarket() {
+<span class="nc" id="L108">        logger.info(&quot;Requesting all available markets.&quot;);</span>
+<span class="nc" id="L109">        return marketApi.getMarkets();</span>
+    }
+
+    public AlbumFullCollection getAlbums(List&lt;String&gt; listOfAlbumIds, Map&lt;String, String&gt; options) {
+<span class="nc" id="L113">        logger.info(&quot;Requesting multiple albums.&quot;);</span>
+<span class="nc" id="L114">        return albumApi.getAlbums(listOfAlbumIds, options);</span>
+    }
+
+    public Paging&lt;TrackSimplified&gt; getAlbumTracks(String albumId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L118">        logger.info(&quot;Requesting tracks of album with id {}&quot;, albumId);</span>
+<span class="nc" id="L119">        return albumApi.getAlbumTracks(albumId, options);</span>
+    }
+
+    public User getCurrentUser() {
+<span class="nc" id="L123">        logger.info(&quot;Requesting current user info&quot;);</span>
+<span class="nc" id="L124">        return userApi.getCurrentUser();</span>
+    }
+
+    public User getUser(String userId) {
+<span class="nc" id="L128">        logger.info(&quot;Request user info&quot;);</span>
+<span class="nc" id="L129">        return userApi.getUser(userId);</span>
+    }
+
+    public EpisodeFull getEpisode(String episodeId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L133">        logger.info(&quot;Requesting episode&quot;);</span>
+<span class="nc" id="L134">        return episodeApi.getEpisode(episodeId, options);</span>
+    }
+
+    public EpisodeFullCollection getEpisodes(List&lt;String&gt; listOfEpisodeIds, Map&lt;String, String&gt; options) {
+<span class="nc" id="L138">        logger.info(&quot;Requesting multiple episodes&quot;);</span>
+<span class="nc" id="L139">        return episodeApi.getEpisodes(listOfEpisodeIds, options);</span>
+    }
+
+    public ShowFull getShow(String showId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L143">        logger.info(&quot;Requesting show&quot;);</span>
+<span class="nc" id="L144">        return showApi.getShow(showId, options);</span>
+    }
+
+    public Paging&lt;EpisodeSimplified&gt; getShowEpisodes(String showId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L148">        logger.info(&quot;Requesting show episodes&quot;);</span>
+<span class="nc" id="L149">        return showApi.getShowEpisodes(showId, options);</span>
+    }
+
+    public ShowSimplifiedCollection getShows(List&lt;String&gt; listOfShowIds, Map&lt;String, String&gt; options) {
+<span class="nc" id="L153">        logger.info(&quot;Requesting multiple shows&quot;);</span>
+<span class="nc" id="L154">        return showApi.getShows(listOfShowIds, options);</span>
+    }
+
+    public ArtistFull getArtist(String artistId) {
+<span class="nc" id="L158">        logger.info(&quot;Requesting an artist&quot;);</span>
+<span class="nc" id="L159">        return artistApi.getArtist(artistId);</span>
+    }
+
+    public Paging&lt;AlbumSimplified&gt; getArtistAlbums(String artistId, List&lt;AlbumType&gt; listOfAlbumTypes, Map&lt;String, String&gt; options) {
+<span class="nc" id="L163">        logger.info(&quot;Requesting albums of an artist&quot;);</span>
+<span class="nc" id="L164">        return artistApi.getArtistAlbums(artistId, listOfAlbumTypes, options);</span>
+    }
+
+    public TrackFullCollection getArtistTopTracks(String artistId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L168">        logger.info(&quot;Requesting top tracks of an artist&quot;);</span>
+<span class="nc" id="L169">        return artistApi.getArtistTopTracks(artistId, options);</span>
+    }
+
+    public ArtistFullCollection getRelatedArtists(String artistId) {
+<span class="nc" id="L173">        logger.info(&quot;Requesting related artists&quot;);</span>
+<span class="nc" id="L174">        return artistApi.getRelatedArtists(artistId);</span>
+    }
+
+    public ArtistFullCollection getArtists(List&lt;String&gt; listOfArtistIds) {
+<span class="nc" id="L178">        logger.info(&quot;Requesting multiple artists&quot;);</span>
+<span class="nc" id="L179">        return artistApi.getArtists(listOfArtistIds);</span>
+    }
+
+    public CategoryFull getCategory(String categoryId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L183">        logger.info(&quot;Requesting category&quot;);</span>
+<span class="nc" id="L184">        return browseApi.getCategory(categoryId, options);</span>
+    }
+
+    public PlaylistSimplifiedPaging getCategoryPlaylists(String categoryId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L188">        logger.info(&quot;Requesting category playlists&quot;);</span>
+<span class="nc" id="L189">        return browseApi.getCategoryPlaylists(categoryId, options);</span>
+    }
+
+    public CategoryFullPaging getCategories(Map&lt;String, String&gt; options) {
+<span class="nc" id="L193">        logger.info(&quot;Requesting categories&quot;);</span>
+<span class="nc" id="L194">        return browseApi.getCategories(options);</span>
+    }
+
+    public FeaturedPlaylistCollection getFeaturedPlaylists(Map&lt;String, String&gt; options) {
+<span class="nc" id="L198">        logger.info(&quot;Requesting featured playlists&quot;);</span>
+<span class="nc" id="L199">        return browseApi.getFeaturedPlaylists(options);</span>
+    }
+
+    public AlbumSimplifiedPaging getNewReleases(Map&lt;String, String&gt; options) {
+<span class="nc" id="L203">        logger.info(&quot;Requesting new releases&quot;);</span>
+<span class="nc" id="L204">        return browseApi.getNewReleases(options);</span>
+    }
+
+    public RecommendationCollection getRecommendations(List&lt;String&gt; listOfSeedArtists, List&lt;String&gt; listOfSeedGenres, List&lt;String&gt; listOfSeedTracks, Map&lt;String, String&gt; options) {
+<span class="nc" id="L208">        logger.info(&quot;Requesting recommendations&quot;);</span>
+<span class="nc" id="L209">        return browseApi.getRecommendations(listOfSeedArtists, listOfSeedGenres, listOfSeedTracks, options);</span>
+    }
+
+    public List&lt;Boolean&gt; isFollowing(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="nc" id="L213">        logger.info(&quot;Requesting following list&quot;);</span>
+<span class="nc" id="L214">        return followApi.isFollowing(entityType, listOfEntityIds);</span>
+    }
+
+    public List&lt;Boolean&gt; isFollowingPlaylist(String playlistId, List&lt;String&gt; listOfUserIds) {
+<span class="nc" id="L218">        logger.info(&quot;Requesting following list&quot;);</span>
+<span class="nc" id="L219">        return followApi.isFollowingPlaylist(playlistId, listOfUserIds);</span>
+    }
+
+    public void followEntities(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="nc" id="L223">        logger.info(&quot;Requesting to follow entities&quot;);</span>
+<span class="nc" id="L224">        followApi.followEntities(entityType, listOfEntityIds);</span>
+<span class="nc" id="L225">    }</span>
+
+    public void followPlaylist(String playlistId, boolean setPlaylistPublic) {
+<span class="nc" id="L228">        logger.info(&quot;Requesting to follow playlist&quot;);</span>
+<span class="nc" id="L229">        followApi.followPlaylist(playlistId, setPlaylistPublic);</span>
+<span class="nc" id="L230">    }</span>
+
+    public CursorBasedPaging&lt;ArtistFull&gt; getFollowedArtists(EntityType entityType, Map&lt;String, String&gt; options) {
+<span class="nc" id="L233">        logger.info(&quot;Requesting current user's followed artists&quot;);</span>
+<span class="nc" id="L234">        return followApi.getFollowedArtists(entityType, options);</span>
+    }
+
+    public void unfollowEntities(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="nc" id="L238">        logger.info(&quot;Requesting to unfollow entities&quot;);</span>
+<span class="nc" id="L239">        followApi.unfollowEntities(entityType, listOfEntityIds);</span>
+<span class="nc" id="L240">    }</span>
+
+    public void unfollowPlaylist(String playlistId) {
+<span class="nc" id="L243">        logger.info(&quot;Requesting to unfollow playlist&quot;);</span>
+<span class="nc" id="L244">        followApi.unfollowPlaylist(playlistId);</span>
+<span class="nc" id="L245">    }</span>
+
+    public List&lt;Boolean&gt; hasSavedAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="nc" id="L248">        logger.info(&quot;Requesting to check saved albums&quot;);</span>
+<span class="nc" id="L249">        return libraryApi.hasSavedAlbums(listOfAlbumIds);</span>
+    }
+
+    public List&lt;Boolean&gt; hasSavedShows(List&lt;String&gt; listOfShowIds) {
+<span class="nc" id="L253">        logger.info(&quot;Requesting to check saved shows&quot;);</span>
+<span class="nc" id="L254">        return libraryApi.hasSavedAlbums(listOfShowIds);</span>
+    }
+
+    public List&lt;Boolean&gt; hasSavedTracks(List&lt;String&gt; listOfTrackIds) {
+<span class="nc" id="L258">        logger.info(&quot;Requesting to check saved tracks&quot;);</span>
+<span class="nc" id="L259">        return libraryApi.hasSavedAlbums(listOfTrackIds);</span>
+    }
+
+    public Paging&lt;SavedAlbumFull&gt; getSavedAlbums(Map&lt;String, String&gt; options) {
+<span class="nc" id="L263">        logger.info(&quot;Requesting to fetch current user's saved albums&quot;);</span>
+<span class="nc" id="L264">        return libraryApi.getSavedAlbums(options);</span>
+    }
+
+    public Paging&lt;SavedShowSimplified&gt; getSavedShows(Map&lt;String, String&gt; options) {
+<span class="nc" id="L268">        logger.info(&quot;Requesting to fetch current user's saved shows&quot;);</span>
+<span class="nc" id="L269">        return libraryApi.getSavedShows(options);</span>
+    }
+
+    public Paging&lt;SavedTrackFull&gt; getSavedTracks(Map&lt;String, String&gt; options) {
+<span class="nc" id="L273">        logger.info(&quot;Requesting to fetch current user's saved tracks&quot;);</span>
+<span class="nc" id="L274">        return libraryApi.getSavedTracks(options);</span>
+    }
+
+    public void saveAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="nc" id="L278">        logger.info(&quot;Requesting to save albums&quot;);</span>
+<span class="nc" id="L279">        libraryApi.saveAlbums(listOfAlbumIds);</span>
+<span class="nc" id="L280">    }</span>
+
+    public void saveShows(List&lt;String&gt; listOfShowIds) {
+<span class="nc" id="L283">        logger.info(&quot;Requesting to save shows&quot;);</span>
+<span class="nc" id="L284">        libraryApi.saveShows(listOfShowIds);</span>
+<span class="nc" id="L285">    }</span>
+
+    public void saveTracks(List&lt;String&gt; listOfTrackIds) {
+<span class="nc" id="L288">        logger.info(&quot;Requesting to save tracks&quot;);</span>
+<span class="nc" id="L289">        libraryApi.saveTracks(listOfTrackIds);</span>
+<span class="nc" id="L290">    }</span>
+
+    public void deleteAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="nc" id="L293">        logger.info(&quot;Requesting to delete saved albums&quot;);</span>
+<span class="nc" id="L294">        libraryApi.deleteAlbums(listOfAlbumIds);</span>
+<span class="nc" id="L295">    }</span>
+
+    public void deleteShows(List&lt;String&gt; listOfShowIds, Map&lt;String, String&gt; options) {
+<span class="nc" id="L298">        logger.info(&quot;Requesting to delete saved shows&quot;);</span>
+<span class="nc" id="L299">        libraryApi.deleteShows(listOfShowIds, options);</span>
+<span class="nc" id="L300">    }</span>
+
+    public void deleteTracks(List&lt;String&gt; listOfTracksIds) {
+<span class="nc" id="L303">        logger.info(&quot;Requesting to delete saved tracks&quot;);</span>
+<span class="nc" id="L304">        libraryApi.deleteTracks(listOfTracksIds);</span>
+<span class="nc" id="L305">    }</span>
+
+    public Paging&lt;PlaylistSimplified&gt; getPlaylists(Map&lt;String, String&gt; options) {
+<span class="nc" id="L308">        logger.info(&quot;Requesting to fetch current user's playlists&quot;);</span>
+<span class="nc" id="L309">        return playlistApi.getPlaylists(options);</span>
+    }
+
+    public Paging&lt;PlaylistSimplified&gt; getUserPlaylists(String userId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L313">        logger.info(&quot;Requesting to fetch a user's playlists&quot;);</span>
+<span class="nc" id="L314">        return playlistApi.getUserPlaylists(userId, options);</span>
+    }
+
+    public List&lt;Image&gt; getPlaylistCoverImages(String playlistId) {
+<span class="nc" id="L318">        logger.info(&quot;Requesting to fetch a playlist cover images&quot;);</span>
+<span class="nc" id="L319">        return playlistApi.getPlaylistCoverImages(playlistId);</span>
+    }
+
+    public PlaylistFull getPlaylist(String playlistId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L323">        logger.info(&quot;Requesting to fetch a playlist&quot;);</span>
+<span class="nc" id="L324">        return playlistApi.getPlaylist(playlistId, options);</span>
+    }
+
+    public Paging&lt;PlaylistTrack&gt; getPlaylistTracks(String playlistId, Map&lt;String, String&gt; options) {
+<span class="nc" id="L328">        logger.info(&quot;Requesting to fetch tracks of a playlist&quot;);</span>
+<span class="nc" id="L329">        return playlistApi.getPlaylistTracks(playlistId, options);</span>
+    }
+
+    public void addItemsToPlaylist(List&lt;String&gt; listOfObjectUris, String playlistId, int startPositionToInsert) {
+<span class="nc" id="L333">        logger.info(&quot;Requesting to add items to a playlist&quot;);</span>
+<span class="nc" id="L334">        playlistApi.addItemToPlaylist(listOfObjectUris, playlistId, startPositionToInsert);</span>
+<span class="nc" id="L335">    }</span>
+
+    public void createPlaylist(String userId, CreateUpdatePlaylistRequestBody requestBody) {
+<span class="nc" id="L338">        logger.info(&quot;Requesting to create a playlist&quot;);</span>
+<span class="nc" id="L339">        playlistApi.createPlaylist(userId, requestBody);</span>
+<span class="nc" id="L340">    }</span>
+
+
+    public void updatePlaylist(String playlistId, CreateUpdatePlaylistRequestBody requestBody) {
+<span class="nc" id="L344">        logger.info(&quot;Requesting to update a playlist&quot;);</span>
+<span class="nc" id="L345">        playlistApi.updatePlaylist(playlistId, requestBody);</span>
+<span class="nc" id="L346">    }</span>
+
+    public Snapshot reorderPlaylistItems(String playlistId, ReorderPlaylistItemsRequestBody requestBody) {
+<span class="nc" id="L349">        logger.info(&quot;Requesting to reorder items of a playlist&quot;);</span>
+<span class="nc" id="L350">        return playlistApi.reorderPlaylistItems(playlistId, requestBody);</span>
+    }
+
+    public void replacePlaylistItems(String playlistId, List&lt;String&gt; listOfItemUris) {
+<span class="nc" id="L354">        logger.info(&quot;Requesting to replace items of a playlist&quot;);</span>
+<span class="nc" id="L355">        playlistApi.replacePlaylistItems(playlistId, listOfItemUris);</span>
+<span class="nc" id="L356">    }</span>
+
+    public void uploadCoverImageToPlaylist(String playlistId, String base64EncodedJpegImage) {
+<span class="nc" id="L359">        logger.info(&quot;Requesting to upload cover image to a playlist&quot;);</span>
+<span class="nc" id="L360">        playlistApi.uploadCoverImageToPlaylist(playlistId, base64EncodedJpegImage);</span>
+<span class="nc" id="L361">    }</span>
+
+    public Snapshot deleteItemsFromPlaylist(String playlistId, DeleteItemsPlaylistRequestBody items) {
+<span class="nc" id="L364">        logger.info(&quot;Requesting to remove items from a playlist&quot;);</span>
+<span class="nc" id="L365">        return playlistApi.deleteItemsFromPlaylist(playlistId, items);</span>
+    }
+
+    public Paging&lt;ArtistFull&gt; getTopArtists(Map&lt;String, String&gt; options) {
+<span class="nc" id="L369">        logger.info(&quot;Requesting to fetch user's top artists&quot;);</span>
+<span class="nc" id="L370">        return personalizationApi.getTopArtists(options);</span>
+    }
+
+
+    public Paging&lt;TrackFull&gt; getTopTracks(Map&lt;String, String&gt; options) {
+<span class="nc" id="L375">        logger.info(&quot;Requesting to fetch user's top tracks&quot;);</span>
+<span class="nc" id="L376">        return personalizationApi.getTopTracks(options);</span>
+    }
+
+    public DeviceCollection getAvailableDevices() {
+<span class="nc" id="L380">        logger.info(&quot;Requesting to fetch user's available devices&quot;);</span>
+<span class="nc" id="L381">        return playerApi.getAvailableDevices();</span>
+    }
+
+    public PlayingContext getCurrentPlayingContext(Map&lt;String, String&gt; options) {
+<span class="nc" id="L385">        logger.info(&quot;Requesting to fetch current playing context&quot;);</span>
+<span class="nc" id="L386">        return playerApi.getCurrentPlayingContext(options);</span>
+    }
+
+    public CursorBasedPaging&lt;PlayHistory&gt; getRecentlyPlayedTracks(Map&lt;String, String&gt; options) {
+<span class="nc" id="L390">        logger.info(&quot;Requesting to fetch user's recently played tracks&quot;);</span>
+<span class="nc" id="L391">        return playerApi.getRecentlyPlayedTracks(options);</span>
+    }
+
+    public CurrentlyPlayingObject getCurrentlyPlayedObject(Map&lt;String, String&gt; options) {
+<span class="nc" id="L395">        logger.info(&quot;Requesting to fetch user's currently played object&quot;);</span>
+<span class="nc" id="L396">        return playerApi.getCurrentlyPlayedObject(options);</span>
+    }
+
+    public void addItemToQueue(String uri, Map&lt;String, String&gt; options) {
+<span class="nc" id="L400">        logger.info(&quot;Requesting to add item to the queue&quot;);</span>
+<span class="nc" id="L401">        playerApi.addItemToQueue(uri, options);</span>
+<span class="nc" id="L402">    }</span>
+
+    public void skipToNextTrack(Map&lt;String, String&gt; options) {
+<span class="nc" id="L405">        logger.info(&quot;Requesting to skip to the next track&quot;);</span>
+<span class="nc" id="L406">        playerApi.skipToNextTrack(options);</span>
+<span class="nc" id="L407">    }</span>
+
+    public void skipToPreviousTrack(Map&lt;String, String&gt; options) {
+<span class="nc" id="L410">        logger.info(&quot;Requesting to skip to the previous track&quot;);</span>
+<span class="nc" id="L411">        playerApi.skipToPreviousTrack(options);</span>
+<span class="nc" id="L412">    }</span>
+
+    public void pausePlayback(Map&lt;String, String&gt; options) {
+<span class="nc" id="L415">        logger.info(&quot;Requesting to user's playback&quot;);</span>
+<span class="nc" id="L416">        playerApi.pausePlayback(options);</span>
+<span class="nc" id="L417">    }</span>
+
+    public void jumpToPositionInCurrentTrack(int positionMs, Map&lt;String, String&gt; options) {
+<span class="nc" id="L420">        logger.info(&quot;Requesting to jump to a time position in the current track&quot;);</span>
+<span class="nc" id="L421">        playerApi.jumpToPositionInCurrentTrack(positionMs, options);</span>
+<span class="nc" id="L422">    }</span>
+
+    public void setRepeatModePlayback(RepeatType repeatType, Map&lt;String, String&gt; options) {
+<span class="nc" id="L425">        logger.info(&quot;Requesting to set the repeat mode of the playback&quot;);</span>
+<span class="nc" id="L426">        playerApi.setRepeatModePlayback(repeatType, options);</span>
+<span class="nc" id="L427">    }</span>
+
+    public void setVolumePlayback(int volumePercent, Map&lt;String, String&gt; options) {
+<span class="nc" id="L430">        logger.info(&quot;Requesting to set the volume of the playback&quot;);</span>
+<span class="nc" id="L431">        playerApi.setVolumePlayback(volumePercent, options);</span>
+<span class="nc" id="L432">    }</span>
+
+    public void changePlaybackState(ChangePlaybackStateRequestBody requestBody) {
+<span class="nc" id="L435">        logger.info(&quot;Requesting to change the state of the playback&quot;);</span>
+<span class="nc" id="L436">        playerApi.changePlaybackState(requestBody);</span>
+<span class="nc" id="L437">    }</span>
+
+    public void shufflePlayback(boolean shuffle, Map&lt;String, String&gt; options) {
+<span class="nc" id="L440">        logger.info(&quot;Requesting to toggle the shuffle of the playback&quot;);</span>
+<span class="nc" id="L441">        playerApi.shufflePlayback(shuffle, options);</span>
+<span class="nc" id="L442">    }</span>
+
+    public void transferPlayback(TransferPlaybackRequestBody requestBody) {
+<span class="nc" id="L445">        logger.info(&quot;Requesting to transfer playback to devices&quot;);</span>
+<span class="nc" id="L446">        playerApi.transferPlayback(requestBody);</span>
+<span class="nc" id="L447">    }</span>
+
+    public SearchQueryResult searchItem(String query, List&lt;QueryType&gt; listOfQueryTypes, Map&lt;String, String&gt; options) {
+<span class="nc" id="L450">        logger.info(&quot;Requesting to perform a query&quot;);</span>
+<span class="nc" id="L451">        return searchApi.searchItem(query, listOfQueryTypes, options);</span>
+    }
+
+    private void setup(final String accessToken) {
+<span class="fc" id="L455">        logger.trace(&quot;Constructing Retrofit APIs&quot;);</span>
+<span class="fc" id="L456">        this.trackApi = new TrackApiRetrofit(accessToken);</span>
+<span class="fc" id="L457">        this.albumApi = new AlbumApiRetrofit(accessToken);</span>
+<span class="fc" id="L458">        this.userApi = new UserApiRetrofit(accessToken);</span>
+<span class="fc" id="L459">        this.episodeApi = new EpisodeApiRetrofit(accessToken);</span>
+<span class="fc" id="L460">        this.showApi = new ShowApiRetrofit(accessToken);</span>
+<span class="fc" id="L461">        this.artistApi = new ArtistApiRetrofit(accessToken);</span>
+<span class="fc" id="L462">        this.browseApi = new BrowseApiRetrofit(accessToken);</span>
+<span class="fc" id="L463">        this.followApi = new FollowApiRetrofit(accessToken);</span>
+<span class="fc" id="L464">        this.libraryApi = new LibraryApiRetrofit(accessToken);</span>
+<span class="fc" id="L465">        this.playlistApi = new PlaylistApiRetrofit(accessToken);</span>
+<span class="fc" id="L466">        this.personalizationApi = new PersonalizationApiRetrofit(accessToken);</span>
+<span class="fc" id="L467">        this.playerApi = new PlayerApiRetrofit(accessToken);</span>
+<span class="fc" id="L468">        this.searchApi = new SearchApiRetrofit(accessToken);</span>
+<span class="fc" id="L469">        this.marketApi = new MarketApiRetrofit(accessToken);</span>
+<span class="fc" id="L470">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

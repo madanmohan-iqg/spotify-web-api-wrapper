@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthorizationPKCERequestToken.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.authorization</a> &gt; <span class="el_source">AuthorizationPKCERequestToken.java</span></div><h1>AuthorizationPKCERequestToken.java</h1><pre class="source lang-java linenums">package spotify.api.authorization;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import spotify.api.enums.GrantType;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.authorization.AuthorizationCodeFlowTokenResponse;
+import spotify.retrofit.services.AuthorizationCodeFlowService;
+import spotify.utils.HttpUtil;
+
+/**
+ * This class takes care of the second step in the Authorization Code PKCE Flow.
+ * Executing this step should result in an access and refresh token.
+ * &lt;p&gt;
+ * For more information see: @see &lt;a href=&quot;https://developer.spotify.com/documentation/general/guides/authorization-guide/#authorization-code-flow-with-proof-key-for-code-exchange-pkce&quot;&gt;Authorization Code Flow (PKCE)&lt;/a&gt;
+ *
+ * @author Jiankai Zheng (jk.zheng@hotmail.com)
+ * @since 1.5.0
+ */
+public class AuthorizationPKCERequestToken {
+<span class="pc" id="L22">    private final Logger logger = LoggerFactory.getLogger(AuthorizationRequestToken.class);</span>
+    private final AuthorizationCodeFlowService authorizationCodeFlowService;
+
+<span class="nc" id="L25">    public AuthorizationPKCERequestToken() {</span>
+<span class="nc" id="L26">        this.authorizationCodeFlowService = RetrofitHttpServiceFactory.getAuthorizationCodeFlowService();</span>
+<span class="nc" id="L27">    }</span>
+
+<span class="fc" id="L29">    public AuthorizationPKCERequestToken(AuthorizationCodeFlowService authorizationCodeFlowService) {</span>
+<span class="fc" id="L30">        this.authorizationCodeFlowService = authorizationCodeFlowService;</span>
+<span class="fc" id="L31">    }</span>
+
+    /**
+     * Makes an http call to retrieve the access and refresh tokens.
+     *
+     * @param clientId    the id of the client
+     * @param code        the authorization code returned from the initial request to the Account /authorize endpoint
+     * @param redirectUri the redirect uri supplied when requesting the authorization code
+     * @return an object containing values like the access and refresh token
+     */
+    public AuthorizationCodeFlowTokenResponse getAuthorizationCodeToken(String clientId, String code, String redirectUri, String codeVerifier) {
+<span class="fc" id="L42">        logger.trace(&quot;Constructing HTTP call to fetch an access and refresh token.&quot;);</span>
+<span class="fc" id="L43">        final Call&lt;AuthorizationCodeFlowTokenResponse&gt; httpCall = authorizationCodeFlowService</span>
+<span class="fc" id="L44">                .getAccessAndRefreshTokenPKCE(</span>
+                        clientId,
+                        GrantType.AUTHORIZATION_CODE,
+                        code,
+                        redirectUri,
+                        codeVerifier
+                );
+
+<span class="fc" id="L52">        return HttpUtil.executeAuthorizationHttpCall(httpCall, logger);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

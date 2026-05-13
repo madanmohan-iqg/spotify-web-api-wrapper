@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FollowApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">FollowApiRetrofit.java</span></div><h1>FollowApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.EntityType;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.FollowApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.exceptions.SpotifyActionFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.artists.ArtistFull;
+import spotify.models.artists.ArtistFullCursorBasedPagingWrapper;
+import spotify.models.paging.CursorBasedPaging;
+import spotify.models.playlists.requests.FollowPlaylistRequestBody;
+import spotify.retrofit.services.FollowService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+public class FollowApiRetrofit implements FollowApi {
+<span class="fc" id="L27">    private final Logger logger = LoggerFactory.getLogger(FollowApiRetrofit.class);</span>
+    private final String accessToken;
+    private final FollowService followService;
+
+    public FollowApiRetrofit(final String accessToken) {
+<span class="fc" id="L32">        this(accessToken, RetrofitHttpServiceFactory.getFollowService());</span>
+<span class="fc" id="L33">    }</span>
+
+<span class="fc" id="L35">    public FollowApiRetrofit(final String accessToken, final FollowService followService) {</span>
+<span class="fc" id="L36">        this.accessToken = accessToken;</span>
+<span class="fc" id="L37">        this.followService = followService;</span>
+<span class="fc" id="L38">    }</span>
+
+    @Override
+    public List&lt;Boolean&gt; isFollowing(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="fc" id="L42">        String entityIds = String.join(&quot;,&quot;, listOfEntityIds);</span>
+
+<span class="fc" id="L44">        logger.trace(&quot;Constructing HTTP call to check if user follows the provided entities.&quot;);</span>
+<span class="fc" id="L45">        Call&lt;List&lt;Boolean&gt;&gt; httpCall = followService.isFollowing(&quot;Bearer &quot; + this.accessToken, entityType, entityIds);</span>
+
+        try {
+<span class="fc" id="L48">            logger.info(&quot;Executing HTTP call to check if user follows the provided entities.&quot;);</span>
+<span class="fc" id="L49">            logger.debug(&quot;Fetching {} following list with following entity ids: {}.&quot;, entityType, entityIds);</span>
+<span class="fc" id="L50">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L51">            Response&lt;List&lt;Boolean&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L53">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L55">            logger.info(&quot;Following list has been successfully fetched.&quot;);</span>
+<span class="fc" id="L56">            return response.body();</span>
+<span class="fc" id="L57">        } catch (IOException ex) {</span>
+<span class="fc" id="L58">            logger.error(&quot;HTTP request to fetch following list has failed.&quot;);</span>
+<span class="fc" id="L59">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public List&lt;Boolean&gt; isFollowingPlaylist(String playlistId, List&lt;String&gt; listOfUserIds) {
+<span class="fc" id="L65">        String userIds = String.join(&quot;,&quot;, listOfUserIds);</span>
+
+<span class="fc" id="L67">        logger.trace(&quot;Constructing HTTP call to check if users are following the playlist.&quot;);</span>
+<span class="fc" id="L68">        Call&lt;List&lt;Boolean&gt;&gt; httpCall = followService.isFollowingPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, userIds);</span>
+
+        try {
+<span class="fc" id="L71">            logger.info(&quot;Executing HTTP call to check if users are following the playlist.&quot;);</span>
+<span class="fc" id="L72">            logger.debug(&quot;Fetching {} playlist following list with following user ids: {}.&quot;, playlistId, userIds);</span>
+<span class="fc" id="L73">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L74">            Response&lt;List&lt;Boolean&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L76">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L78">            logger.info(&quot;Following list has been successfully fetched.&quot;);</span>
+<span class="fc" id="L79">            return response.body();</span>
+<span class="fc" id="L80">        } catch (IOException ex) {</span>
+<span class="fc" id="L81">            logger.error(&quot;HTTP request to fetch following list has failed.&quot;);</span>
+<span class="fc" id="L82">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public void followEntities(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="fc" id="L88">        String entityIds = String.join(&quot;,&quot;, listOfEntityIds);</span>
+
+<span class="fc" id="L90">        logger.trace(&quot;Constructing HTTP call to follow entities.&quot;);</span>
+<span class="fc" id="L91">        Call&lt;Void&gt; httpCall = followService.followEntities(&quot;Bearer &quot; + this.accessToken, entityType, entityIds);</span>
+
+        try {
+<span class="fc" id="L94">            logger.info(&quot;Executing HTTP call to follow entities.&quot;);</span>
+<span class="fc" id="L95">            logger.debug(&quot;Following entities with following entity ids: {}.&quot;, entityIds);</span>
+<span class="fc" id="L96">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L97">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L99">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L101">            logger.info(&quot;Entities have been successfully followed.&quot;);</span>
+<span class="fc" id="L102">        } catch (IOException ex) {</span>
+<span class="fc" id="L103">            logger.error(&quot;HTTP request to follow entities has failed.&quot;);</span>
+<span class="fc" id="L104">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L105">        }</span>
+<span class="fc" id="L106">    }</span>
+
+    @Override
+    public void followPlaylist(String playlistId, boolean setPlaylistPublic) {
+<span class="fc" id="L110">        logger.trace(&quot;Constructing HTTP call to follow playlist.&quot;);</span>
+<span class="fc" id="L111">        Call&lt;Void&gt; httpCall = followService.followPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, new FollowPlaylistRequestBody(setPlaylistPublic));</span>
+
+        try {
+<span class="fc" id="L114">            logger.info(&quot;Executing HTTP call to follow playlist.&quot;);</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">            logger.debug(&quot;Following playlist {} and set it to {}&quot;, playlistId, setPlaylistPublic ? &quot;public&quot; : &quot;private&quot;);</span>
+<span class="fc" id="L116">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L117">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L119">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L121">            logger.info(&quot;Playlist has been successfully followed.&quot;);</span>
+<span class="fc" id="L122">        } catch (IOException ex) {</span>
+<span class="fc" id="L123">            logger.error(&quot;HTTP request to follow playlist has failed.&quot;);</span>
+<span class="fc" id="L124">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L125">        }</span>
+<span class="fc" id="L126">    }</span>
+
+    @Override
+    public CursorBasedPaging&lt;ArtistFull&gt; getFollowedArtists(EntityType entityType, Map&lt;String, String&gt; options) {
+<span class="fc" id="L130">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L132">        logger.trace(&quot;Constructing HTTP call to fetch followed artists of the current user.&quot;);</span>
+<span class="fc" id="L133">        Call&lt;ArtistFullCursorBasedPagingWrapper&gt; httpCall = followService.getFollowedArtists(&quot;Bearer &quot; + this.accessToken, entityType, options);</span>
+
+        try {
+<span class="fc" id="L136">            logger.info(&quot;Executing HTTP call to fetch followed artists of the current user.&quot;);</span>
+<span class="fc" id="L137">            logger.debug(&quot;Fetching current user's followed artists with the following values: {}&quot;, options);</span>
+<span class="fc" id="L138">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L139">            Response&lt;ArtistFullCursorBasedPagingWrapper&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L141">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc bfc" id="L143" title="All 2 branches covered.">            if (response.body() != null) {</span>
+<span class="fc" id="L144">                logger.info(&quot;Followed artists has been successfully followed.&quot;);</span>
+<span class="fc" id="L145">                return response.body().getArtists();</span>
+            }
+
+<span class="fc" id="L148">            final String errorMessage = &quot;Empty response body has been returned. Reason is unknown&quot;;</span>
+
+<span class="fc" id="L150">            logger.error(errorMessage);</span>
+<span class="fc" id="L151">            throw new SpotifyActionFailedException(errorMessage);</span>
+<span class="fc" id="L152">        } catch (IOException ex) {</span>
+<span class="fc" id="L153">            logger.error(&quot;HTTP request to fetch followed artists has failed.&quot;);</span>
+<span class="fc" id="L154">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public void unfollowEntities(EntityType entityType, List&lt;String&gt; listOfEntityIds) {
+<span class="fc" id="L160">        String entityIds = String.join(&quot;,&quot;, listOfEntityIds);</span>
+
+<span class="fc" id="L162">        logger.trace(&quot;Constructing HTTP call to unfollow entities.&quot;);</span>
+<span class="fc" id="L163">        Call&lt;Void&gt; httpCall = followService.unfollowEntities(&quot;Bearer &quot; + this.accessToken, entityType, entityIds);</span>
+
+        try {
+<span class="fc" id="L166">            logger.info(&quot;Executing HTTP call to unfollow entities.&quot;);</span>
+<span class="fc" id="L167">            logger.debug(&quot;Unfollowing entities with following entity ids: {}.&quot;, entityIds);</span>
+<span class="fc" id="L168">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L169">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L171">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L173">            logger.info(&quot;Entities have been successfully unfollowed.&quot;);</span>
+<span class="fc" id="L174">        } catch (IOException ex) {</span>
+<span class="fc" id="L175">            logger.error(&quot;HTTP request to unfollow entities has failed.&quot;);</span>
+<span class="fc" id="L176">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L177">        }</span>
+<span class="fc" id="L178">    }</span>
+
+    @Override
+    public void unfollowPlaylist(String playlistId) {
+<span class="fc" id="L182">        logger.trace(&quot;Constructing HTTP call to unfollow playlist.&quot;);</span>
+<span class="fc" id="L183">        Call&lt;Void&gt; httpCall = followService.unfollowPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId);</span>
+
+        try {
+<span class="fc" id="L186">            logger.info(&quot;Executing HTTP call to unfollow playlist.&quot;);</span>
+<span class="fc" id="L187">            logger.debug(&quot;Unfollowing playlist {} &quot;, playlistId);</span>
+<span class="fc" id="L188">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L189">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L191">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L193">            logger.info(&quot;Playlist has been successfully unfollowed.&quot;);</span>
+<span class="fc" id="L194">        } catch (IOException ex) {</span>
+<span class="fc" id="L195">            logger.error(&quot;HTTP request to unfollow playlist has failed.&quot;);</span>
+<span class="fc" id="L196">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L197">        }</span>
+<span class="fc" id="L198">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AlbumApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">AlbumApiRetrofit.java</span></div><h1>AlbumApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.AlbumApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.albums.AlbumFull;
+import spotify.models.albums.AlbumFullCollection;
+import spotify.models.paging.Paging;
+import spotify.models.tracks.TrackSimplified;
+import spotify.retrofit.services.AlbumService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+public class AlbumApiRetrofit implements AlbumApi {
+<span class="fc" id="L25">    private final Logger logger = LoggerFactory.getLogger(AlbumApiRetrofit.class);</span>
+    private final String accessToken;
+    private final AlbumService albumService;
+
+    public AlbumApiRetrofit(final String accessToken) {
+<span class="fc" id="L30">        this(accessToken, RetrofitHttpServiceFactory.getAlbumService());</span>
+<span class="fc" id="L31">    }</span>
+
+<span class="fc" id="L33">    public AlbumApiRetrofit(final String accessToken, final AlbumService albumService) {</span>
+<span class="fc" id="L34">        this.accessToken = accessToken;</span>
+<span class="fc" id="L35">        this.albumService = albumService;</span>
+<span class="fc" id="L36">    }</span>
+
+    @Override
+    public AlbumFull getAlbum(String albumId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L40">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L42">        logger.trace(&quot;Constructing HTTP call to fetch an album.&quot;);</span>
+<span class="fc" id="L43">        Call&lt;AlbumFull&gt; httpCall = albumService.getAlbum(&quot;Bearer &quot; + this.accessToken, albumId, options);</span>
+
+        try {
+<span class="fc" id="L46">            logger.info(&quot;Executing HTTP call to fetch an album.&quot;);</span>
+<span class="fc" id="L47">            logger.debug(&quot;Fetching album {} with following values: {}.&quot;, albumId, options);</span>
+<span class="fc" id="L48">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L49">            Response&lt;AlbumFull&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L51">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L53">            logger.info(&quot;Album has been successfully fetched.&quot;);</span>
+<span class="fc" id="L54">            return response.body();</span>
+<span class="fc" id="L55">        } catch (IOException e) {</span>
+<span class="fc" id="L56">            logger.error(&quot;Fetching album has failed.&quot;);</span>
+<span class="fc" id="L57">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public AlbumFullCollection getAlbums(List&lt;String&gt; listOfAlbumIds, Map&lt;String, String&gt; options) {
+<span class="fc" id="L63">        validateAlbumListSizeAndThrowIfExceeded(listOfAlbumIds, 20);</span>
+<span class="fc" id="L64">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L66">        String albumIds = String.join(&quot;,&quot;, listOfAlbumIds);</span>
+<span class="fc" id="L67">        logger.debug(&quot;Mapped list of album ids to String: {}&quot;, albumIds);</span>
+
+<span class="fc" id="L69">        logger.trace(&quot;Constructing HTTP call to fetch albums.&quot;);</span>
+<span class="fc" id="L70">        Call&lt;AlbumFullCollection&gt; httpCall = albumService.getAlbums(&quot;Bearer &quot; + this.accessToken, albumIds, options);</span>
+
+        try {
+<span class="fc" id="L73">            logger.info(&quot;Executing HTTP call to fetch albums.&quot;);</span>
+<span class="fc" id="L74">            logger.debug(&quot;Fetching following albums: {} with following values: {}.&quot;, albumIds, options);</span>
+<span class="fc" id="L75">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L76">            Response&lt;AlbumFullCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L78">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L80">            logger.info(&quot;Albums have been successfully fetched.&quot;);</span>
+<span class="fc" id="L81">            return response.body();</span>
+<span class="fc" id="L82">        } catch (IOException ex) {</span>
+<span class="fc" id="L83">            logger.error(&quot;HTTP request to fetch albums has failed.&quot;);</span>
+<span class="fc" id="L84">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;TrackSimplified&gt; getAlbumTracks(String albumId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L90">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L92">        logger.trace(&quot;Constructing HTTP call to fetch album tracks.&quot;);</span>
+<span class="fc" id="L93">        Call&lt;Paging&lt;TrackSimplified&gt;&gt; httpCall = albumService.getAlbumTracks(&quot;Bearer &quot; + this.accessToken, albumId, options);</span>
+
+        try {
+<span class="fc" id="L96">            logger.info(&quot;Executing HTTP call to fetch album tracks.&quot;);</span>
+<span class="fc" id="L97">            logger.debug(&quot;Fetching album {} tracks with following values: {}.&quot;, albumId, options);</span>
+<span class="fc" id="L98">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L99">            Response&lt;Paging&lt;TrackSimplified&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L101">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L103">            logger.info(&quot;Album tracks have been successfully fetched.&quot;);</span>
+<span class="fc" id="L104">            return response.body();</span>
+<span class="fc" id="L105">        } catch (IOException ex) {</span>
+<span class="fc" id="L106">            logger.error(&quot;HTTP request to fetch album tracks has failed.&quot;);</span>
+<span class="fc" id="L107">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    private void validateAlbumListSizeAndThrowIfExceeded(List&lt;String&gt; listOfAlbumIds, int maximumAmountOfAlbumIdsAllowed) {
+<span class="fc" id="L112">        final int listSize = listOfAlbumIds.size();</span>
+
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (listSize &gt; maximumAmountOfAlbumIdsAllowed) {</span>
+<span class="fc" id="L115">            logger.error(&quot;The list of album ids has exceeded the maximum allowed amount!&quot;);</span>
+<span class="fc" id="L116">            throw new IllegalArgumentException(String.format(</span>
+                    &quot;The maximum amount of album ids allowed is %d! You have %d.&quot;,
+<span class="fc" id="L118">                    maximumAmountOfAlbumIdsAllowed,</span>
+<span class="fc" id="L119">                    listSize));</span>
+        }
+<span class="fc" id="L121">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

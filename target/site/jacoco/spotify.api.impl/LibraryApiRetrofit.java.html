@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LibraryApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">LibraryApiRetrofit.java</span></div><h1>LibraryApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.LibraryApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.albums.SavedAlbumFull;
+import spotify.models.paging.Paging;
+import spotify.models.shows.SavedShowSimplified;
+import spotify.models.tracks.SavedTrackFull;
+import spotify.retrofit.services.LibraryService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+public class LibraryApiRetrofit implements LibraryApi {
+<span class="fc" id="L25">    private final Logger logger = LoggerFactory.getLogger(LibraryApiRetrofit.class);</span>
+    private final String accessToken;
+    private final LibraryService libraryService;
+
+    public LibraryApiRetrofit(final String accessToken) {
+<span class="fc" id="L30">        this(accessToken, RetrofitHttpServiceFactory.getLibraryService());</span>
+<span class="fc" id="L31">    }</span>
+
+<span class="fc" id="L33">    public LibraryApiRetrofit(final String accessToken, final LibraryService libraryService) {</span>
+<span class="fc" id="L34">        this.accessToken = accessToken;</span>
+<span class="fc" id="L35">        this.libraryService = libraryService;</span>
+<span class="fc" id="L36">    }</span>
+
+    @Override
+    public List&lt;Boolean&gt; hasSavedAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="fc" id="L40">        String albumIds = String.join(&quot;,&quot;, listOfAlbumIds);</span>
+
+<span class="fc" id="L42">        logger.trace(&quot;Constructing HTTP call check if current user has saved the given albums &quot;);</span>
+<span class="fc" id="L43">        Call&lt;List&lt;Boolean&gt;&gt; httpCall = libraryService.hasSavedAlbums(&quot;Bearer &quot; + this.accessToken, albumIds);</span>
+
+        try {
+<span class="fc" id="L46">            logger.info(&quot;Executing HTTP call to check saved albums.&quot;);</span>
+<span class="fc" id="L47">            logger.debug(&quot;Checking albums with following album ids: {}.&quot;, albumIds);</span>
+<span class="fc" id="L48">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L49">            Response&lt;List&lt;Boolean&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L51">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L53">            logger.info(&quot;Saved albums have been successfully checked&quot;);</span>
+<span class="fc" id="L54">            return response.body();</span>
+<span class="fc" id="L55">        } catch (IOException ex) {</span>
+<span class="fc" id="L56">            logger.error(&quot;HTTP request to check saved albums has failed.&quot;);</span>
+<span class="fc" id="L57">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public List&lt;Boolean&gt; hasSavedShows(List&lt;String&gt; listOfShowIds) {
+<span class="fc" id="L63">        String showIds = String.join(&quot;,&quot;, listOfShowIds);</span>
+
+<span class="fc" id="L65">        logger.trace(&quot;Constructing HTTP call check if current user has saved the given shows &quot;);</span>
+<span class="fc" id="L66">        Call&lt;List&lt;Boolean&gt;&gt; httpCall = libraryService.hasSavedShows(&quot;Bearer &quot; + this.accessToken, showIds);</span>
+
+        try {
+<span class="fc" id="L69">            logger.info(&quot;Executing HTTP call to check saved shows.&quot;);</span>
+<span class="fc" id="L70">            logger.debug(&quot;Checking shows with following show ids: {}.&quot;, showIds);</span>
+<span class="fc" id="L71">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L72">            Response&lt;List&lt;Boolean&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L74">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L76">            logger.info(&quot;Saved shows have been successfully checked&quot;);</span>
+<span class="fc" id="L77">            return response.body();</span>
+<span class="fc" id="L78">        } catch (IOException ex) {</span>
+<span class="fc" id="L79">            logger.error(&quot;HTTP request to check saved shows has failed.&quot;);</span>
+<span class="fc" id="L80">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public List&lt;Boolean&gt; hasSavedTracks(List&lt;String&gt; listOfTrackIds) {
+<span class="fc" id="L86">        String trackIds = String.join(&quot;,&quot;, listOfTrackIds);</span>
+
+<span class="fc" id="L88">        logger.trace(&quot;Constructing HTTP call check if current user has saved the given tracks &quot;);</span>
+<span class="fc" id="L89">        Call&lt;List&lt;Boolean&gt;&gt; httpCall = libraryService.hasSavedTracks(&quot;Bearer &quot; + this.accessToken, trackIds);</span>
+
+        try {
+<span class="fc" id="L92">            logger.info(&quot;Executing HTTP call to check saved tracks.&quot;);</span>
+<span class="fc" id="L93">            logger.debug(&quot;Checking tracks with following track ids: {}.&quot;, trackIds);</span>
+<span class="fc" id="L94">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L95">            Response&lt;List&lt;Boolean&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L97">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L99">            logger.info(&quot;Saved tracks have been successfully checked&quot;);</span>
+<span class="fc" id="L100">            return response.body();</span>
+<span class="fc" id="L101">        } catch (IOException ex) {</span>
+<span class="fc" id="L102">            logger.error(&quot;HTTP request to check saved tracks has failed.&quot;);</span>
+<span class="fc" id="L103">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;SavedAlbumFull&gt; getSavedAlbums(Map&lt;String, String&gt; options) {
+<span class="fc" id="L109">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L111">        logger.trace(&quot;Constructing HTTP call fetch current user saved albums&quot;);</span>
+<span class="fc" id="L112">        Call&lt;Paging&lt;SavedAlbumFull&gt;&gt; httpCall = libraryService.getSavedAlbums(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L115">            logger.info(&quot;Executing HTTP call to fetch current user saved albums&quot;);</span>
+<span class="fc" id="L116">            logger.debug(&quot;Fetching current user saved albums with the following values: {}.&quot;, options);</span>
+<span class="fc" id="L117">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L118">            Response&lt;Paging&lt;SavedAlbumFull&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L120">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L122">            logger.info(&quot;Saved albums have been successfully fetched&quot;);</span>
+<span class="fc" id="L123">            return response.body();</span>
+<span class="fc" id="L124">        } catch (IOException ex) {</span>
+<span class="fc" id="L125">            logger.error(&quot;HTTP request to fetch saved albums has failed.&quot;);</span>
+<span class="fc" id="L126">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;SavedShowSimplified&gt; getSavedShows(Map&lt;String, String&gt; options) {
+<span class="fc" id="L132">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L134">        logger.trace(&quot;Constructing HTTP call fetch current user saved shows&quot;);</span>
+<span class="fc" id="L135">        Call&lt;Paging&lt;SavedShowSimplified&gt;&gt; httpCall = libraryService.getSavedShows(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L138">            logger.info(&quot;Executing HTTP call to fetch current user saved shows&quot;);</span>
+<span class="fc" id="L139">            logger.debug(&quot;Fetching current user saved shows with the following values: {}.&quot;, options);</span>
+<span class="fc" id="L140">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L141">            Response&lt;Paging&lt;SavedShowSimplified&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L143">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L145">            logger.info(&quot;Saved shows have been successfully fetched&quot;);</span>
+<span class="fc" id="L146">            return response.body();</span>
+<span class="fc" id="L147">        } catch (IOException ex) {</span>
+<span class="fc" id="L148">            logger.error(&quot;HTTP request to fetch saved shows has failed.&quot;);</span>
+<span class="fc" id="L149">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;SavedTrackFull&gt; getSavedTracks(Map&lt;String, String&gt; options) {
+<span class="fc" id="L155">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L157">        logger.trace(&quot;Constructing HTTP call fetch current user saved tracks&quot;);</span>
+<span class="fc" id="L158">        Call&lt;Paging&lt;SavedTrackFull&gt;&gt; httpCall = libraryService.getSavedTracks(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L161">            logger.info(&quot;Executing HTTP call to fetch current user saved tracks&quot;);</span>
+<span class="fc" id="L162">            logger.debug(&quot;Fetching current user saved tracks with the following values: {}.&quot;, options);</span>
+<span class="fc" id="L163">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L164">            Response&lt;Paging&lt;SavedTrackFull&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L166">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L168">            logger.info(&quot;Saved tracks have been successfully fetched&quot;);</span>
+<span class="fc" id="L169">            return response.body();</span>
+<span class="fc" id="L170">        } catch (IOException ex) {</span>
+<span class="fc" id="L171">            logger.error(&quot;HTTP request to fetch saved tracks has failed.&quot;);</span>
+<span class="fc" id="L172">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+
+    @Override
+    public void saveAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="fc" id="L179">        String albumIds = String.join(&quot;,&quot;, listOfAlbumIds);</span>
+
+<span class="fc" id="L181">        logger.trace(&quot;Constructing HTTP call to save the given albums&quot;);</span>
+<span class="fc" id="L182">        Call&lt;Void&gt; httpCall = libraryService.saveAlbums(&quot;Bearer &quot; + this.accessToken, albumIds);</span>
+
+        try {
+<span class="fc" id="L185">            logger.info(&quot;Executing HTTP call to save the given albums.&quot;);</span>
+<span class="fc" id="L186">            logger.debug(&quot;Saving albums with following album ids: {}.&quot;, albumIds);</span>
+<span class="fc" id="L187">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L188">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L190">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.CREATED);</span>
+
+<span class="fc" id="L192">            logger.info(&quot;Albums have been successfully saved&quot;);</span>
+<span class="fc" id="L193">        } catch (IOException ex) {</span>
+<span class="fc" id="L194">            logger.error(&quot;HTTP request to save albums has failed.&quot;);</span>
+<span class="fc" id="L195">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L196">        }</span>
+<span class="fc" id="L197">    }</span>
+
+    @Override
+    public void saveShows(List&lt;String&gt; listOfShowIds) {
+<span class="fc" id="L201">        String showIds = String.join(&quot;,&quot;, listOfShowIds);</span>
+
+<span class="fc" id="L203">        logger.trace(&quot;Constructing HTTP call to save the given shows&quot;);</span>
+<span class="fc" id="L204">        Call&lt;Void&gt; httpCall = libraryService.saveShows(&quot;Bearer &quot; + this.accessToken, showIds);</span>
+
+        try {
+<span class="fc" id="L207">            logger.info(&quot;Executing HTTP call to save the given shows.&quot;);</span>
+<span class="fc" id="L208">            logger.debug(&quot;Saving shows with following show ids: {}.&quot;, showIds);</span>
+<span class="fc" id="L209">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L210">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L212">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L214">            logger.info(&quot;Shows have been successfully saved&quot;);</span>
+<span class="fc" id="L215">        } catch (IOException ex) {</span>
+<span class="fc" id="L216">            logger.error(&quot;HTTP request to save shows has failed.&quot;);</span>
+<span class="fc" id="L217">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L218">        }</span>
+<span class="fc" id="L219">    }</span>
+
+    @Override
+    public void saveTracks(List&lt;String&gt; listOfTrackIds) {
+<span class="fc" id="L223">        String trackIds = String.join(&quot;,&quot;, listOfTrackIds);</span>
+
+<span class="fc" id="L225">        logger.trace(&quot;Constructing HTTP call to save the given tracks&quot;);</span>
+<span class="fc" id="L226">        Call&lt;Void&gt; httpCall = libraryService.saveTracks(&quot;Bearer &quot; + this.accessToken, trackIds);</span>
+
+        try {
+<span class="fc" id="L229">            logger.info(&quot;Executing HTTP call to save the given tracks.&quot;);</span>
+<span class="fc" id="L230">            logger.debug(&quot;Saving tracks with following track ids: {}.&quot;, trackIds);</span>
+<span class="fc" id="L231">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L232">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L234">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L236">            logger.info(&quot;Tracks have been successfully saved&quot;);</span>
+<span class="fc" id="L237">        } catch (IOException ex) {</span>
+<span class="fc" id="L238">            logger.error(&quot;HTTP request to save tracks has failed.&quot;);</span>
+<span class="fc" id="L239">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L240">        }</span>
+<span class="fc" id="L241">    }</span>
+
+    @Override
+    public void deleteAlbums(List&lt;String&gt; listOfAlbumIds) {
+<span class="fc" id="L245">        String albumIds = String.join(&quot;,&quot;, listOfAlbumIds);</span>
+
+<span class="fc" id="L247">        logger.trace(&quot;Constructing HTTP call to delete the saved albums&quot;);</span>
+<span class="fc" id="L248">        Call&lt;Void&gt; httpCall = libraryService.deleteAlbums(&quot;Bearer &quot; + this.accessToken, albumIds);</span>
+
+        try {
+<span class="fc" id="L251">            logger.info(&quot;Executing HTTP call to delete the saved albums.&quot;);</span>
+<span class="fc" id="L252">            logger.debug(&quot;Deleting saved albums with following album ids: {}.&quot;, albumIds);</span>
+<span class="fc" id="L253">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L254">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L256">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L258">            logger.info(&quot;Saved albums have been successfully deleted&quot;);</span>
+<span class="fc" id="L259">        } catch (IOException ex) {</span>
+<span class="fc" id="L260">            logger.error(&quot;HTTP request to delete saved albums has failed.&quot;);</span>
+<span class="fc" id="L261">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L262">        }</span>
+<span class="fc" id="L263">    }</span>
+
+    @Override
+    public void deleteShows(List&lt;String&gt; listOfShowIds, Map&lt;String, String&gt; options) {
+<span class="fc" id="L267">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L269">        String showIds = String.join(&quot;,&quot;, listOfShowIds);</span>
+
+<span class="fc" id="L271">        logger.trace(&quot;Constructing HTTP call to delete the saved shows&quot;);</span>
+<span class="fc" id="L272">        Call&lt;Void&gt; httpCall = libraryService.deleteShows(&quot;Bearer &quot; + this.accessToken, showIds, options);</span>
+
+        try {
+<span class="fc" id="L275">            logger.info(&quot;Executing HTTP call to delete the saved shows.&quot;);</span>
+<span class="fc" id="L276">            logger.debug(&quot;Deleting saved shows with following show ids: {} and parameter values: {}.&quot;, showIds, options);</span>
+<span class="fc" id="L277">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L278">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L280">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L282">            logger.info(&quot;Saved shows have been successfully deleted&quot;);</span>
+<span class="fc" id="L283">        } catch (IOException ex) {</span>
+<span class="fc" id="L284">            logger.error(&quot;HTTP request to delete saved shows has failed.&quot;);</span>
+<span class="fc" id="L285">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L286">        }</span>
+<span class="fc" id="L287">    }</span>
+
+    @Override
+    public void deleteTracks(List&lt;String&gt; listOfTrackIds) {
+<span class="fc" id="L291">        String trackIds = String.join(&quot;,&quot;, listOfTrackIds);</span>
+
+<span class="fc" id="L293">        logger.trace(&quot;Constructing HTTP call to delete the saved tracks&quot;);</span>
+<span class="fc" id="L294">        Call&lt;Void&gt; httpCall = libraryService.deleteTracks(&quot;Bearer &quot; + this.accessToken, trackIds);</span>
+
+        try {
+<span class="fc" id="L297">            logger.info(&quot;Executing HTTP call to delete the saved tracks.&quot;);</span>
+<span class="fc" id="L298">            logger.debug(&quot;Deleting saved tracks with following track ids: {}.&quot;, trackIds);</span>
+<span class="fc" id="L299">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L300">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L302">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L304">            logger.info(&quot;Saved tracks have been successfully deleted&quot;);</span>
+<span class="fc" id="L305">        } catch (IOException ex) {</span>
+<span class="fc" id="L306">            logger.error(&quot;HTTP request to delete saved tracks has failed.&quot;);</span>
+<span class="fc" id="L307">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L308">        }</span>
+<span class="fc" id="L309">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

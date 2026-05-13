@@ -1,0 +1,4 @@
+# Created at 2026-05-13T16:41:44.178
+Boot Manifest-JAR contains absolute paths in classpath 'D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+

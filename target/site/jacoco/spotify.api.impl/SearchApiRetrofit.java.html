@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SearchApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">SearchApiRetrofit.java</span></div><h1>SearchApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.enums.QueryType;
+import spotify.api.interfaces.SearchApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.search.SearchQueryResult;
+import spotify.retrofit.services.SearchService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class SearchApiRetrofit implements SearchApi {
+<span class="fc" id="L24">    private final Logger logger = LoggerFactory.getLogger(SearchApiRetrofit.class);</span>
+    private final String accessToken;
+    private final SearchService searchService;
+
+    public SearchApiRetrofit(final String accessToken) {
+<span class="fc" id="L29">        this(accessToken, RetrofitHttpServiceFactory.getSearchService());</span>
+<span class="fc" id="L30">    }</span>
+
+<span class="fc" id="L32">    public SearchApiRetrofit(final String accessToken, final SearchService searchService) {</span>
+<span class="fc" id="L33">        this.accessToken = accessToken;</span>
+<span class="fc" id="L34">        this.searchService = searchService;</span>
+<span class="fc" id="L35">    }</span>
+
+    @Override
+    public SearchQueryResult searchItem(String query, List&lt;QueryType&gt; listOfQueryTypes, Map&lt;String, String&gt; options) {
+<span class="fc" id="L39">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L41">        final String queryTypes = listOfQueryTypes.stream()</span>
+<span class="fc" id="L42">                .map(String::valueOf)</span>
+<span class="fc" id="L43">                .collect(Collectors.joining(&quot;,&quot;));</span>
+
+<span class="fc" id="L45">        logger.trace(&quot;Constructing HTTP call to perform a query.&quot;);</span>
+<span class="fc" id="L46">        Call&lt;SearchQueryResult&gt; httpCall = searchService.searchItem(&quot;Bearer &quot; + this.accessToken, query, queryTypes, options);</span>
+
+        try {
+<span class="fc" id="L49">            logger.info(&quot;Executing HTTP call to to perform a query.&quot;);</span>
+<span class="fc" id="L50">            logger.debug(&quot;Performing the following query: {} on the following types: {}, with following values: {}.&quot;, query, queryTypes, options);</span>
+<span class="fc" id="L51">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L52">            Response&lt;SearchQueryResult&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L54">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L56">            logger.info(&quot;Request to perform a query has been successfully executed.&quot;);</span>
+<span class="fc" id="L57">            return response.body();</span>
+<span class="fc" id="L58">        } catch (IOException ex) {</span>
+<span class="fc" id="L59">            logger.error(&quot;HTTP request to perform a query has failed.&quot;);</span>
+<span class="fc" id="L60">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

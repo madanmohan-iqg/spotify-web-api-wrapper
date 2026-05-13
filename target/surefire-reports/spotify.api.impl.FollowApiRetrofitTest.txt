@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: spotify.api.impl.FollowApiRetrofitTest
+-------------------------------------------------------------------------------
+Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s - in spotify.api.impl.FollowApiRetrofitTest

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="spotify.api.impl.MarketApiRetrofitTest" time="0.071" tests="5" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-11\bin"/>
+    <property name="sun.java.command" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813 2026-05-13T16-41-43_765-jvmRun1 surefire1918498082728030864tmp surefire_04042247462900300180tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\madanmohan.g"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-11"/>
+    <property name="file.separator" value="\"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.29+8-LTS-387"/>
+    <property name="user.name" value="madanmohan.g"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="18.9"/>
+    <property name="maven.ext.class.path" value="D:\IntelliJ\IntelliJ IDEA 2026.1\plugins\maven\lib\intellij.maven.rt\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\MADANM~1.G\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2026.1"/>
+    <property name="java.version" value="11.0.29"/>
+    <property name="user.dir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-11\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk1.8.0_202\bin;C:\Program Files\Java\jdk-17\bin;C:\Program Files\Java\jdk-10.0.2\bin;C:\Program Files\Java\jdk-21\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;D:\Training\Oracle_Module\app\oracle\product\11.2.0\server\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Tools\sonarqube-25.10.0.114319\bin;C:\Tools\sonar-scanner-7.3.0.5189-windows-x64\bin;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;D:\Softwares\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Us;C:\apache-maven-3.9.15\bin;C:\Users\madanmohan.g\.local\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;C:\Users\madanmohan.g\AppData\Roaming\npm;C:\Users\madanmohan.g\bin;D:\IntelliJ\IntelliJ IDEA 2026.1\bin;D:\PyCharm 2026.1\bin;;."/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vm.version" value="11.0.29+8-LTS-387"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.class.version" value="55.0"/>
+  </properties>
+  <testcase name="getMarketsReturnsMarketFullWhenSuccessful" classname="spotify.api.impl.MarketApiRetrofitTest" time="0.056">
+    <system-out><![CDATA[1718 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Executing HTTP call to fetch markets.
+1719 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Markets fetched successfully.
+]]></system-out>
+  </testcase>
+  <testcase name="getMarketsThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.MarketApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[1725 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Executing HTTP call to fetch markets.
+1726 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+1726 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getMarketsUsesCorrectValuesToCreatHttpCall" classname="spotify.api.impl.MarketApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1728 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Executing HTTP call to fetch markets.
+1728 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Markets fetched successfully.
+]]></system-out>
+  </testcase>
+  <testcase name="getMarketsThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.MarketApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1731 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Executing HTTP call to fetch markets.
+1731 [main] ERROR spotify.api.impl.MarketApiRetrofit  - HTTP request to fetch requested markets has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getMarketsExecutesHttpCall" classname="spotify.api.impl.MarketApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1733 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Executing HTTP call to fetch markets.
+1733 [main] INFO  spotify.api.impl.MarketApiRetrofit  - Markets fetched successfully.
+]]></system-out>
+  </testcase>
+</testsuite>

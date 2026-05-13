@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlayerApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">PlayerApiRetrofit.java</span></div><h1>PlayerApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.enums.RepeatType;
+import spotify.api.interfaces.PlayerApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.paging.CursorBasedPaging;
+import spotify.models.players.CurrentlyPlayingObject;
+import spotify.models.players.DeviceCollection;
+import spotify.models.players.PlayHistory;
+import spotify.models.players.PlayingContext;
+import spotify.models.players.requests.ChangePlaybackStateRequestBody;
+import spotify.models.players.requests.TransferPlaybackRequestBody;
+import spotify.retrofit.services.PlayerService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.Map;
+
+public class PlayerApiRetrofit implements PlayerApi {
+<span class="fc" id="L28">    private final Logger logger = LoggerFactory.getLogger(PlayerApiRetrofit.class);</span>
+    private final String accessToken;
+    private final PlayerService playerService;
+
+    public PlayerApiRetrofit(final String accessToken) {
+<span class="fc" id="L33">        this(accessToken, RetrofitHttpServiceFactory.getPlayerService());</span>
+<span class="fc" id="L34">    }</span>
+
+<span class="fc" id="L36">    public PlayerApiRetrofit(final String accessToken, final PlayerService playerService) {</span>
+<span class="fc" id="L37">        this.accessToken = accessToken;</span>
+<span class="fc" id="L38">        this.playerService = playerService;</span>
+<span class="fc" id="L39">        logger.warn(&quot;The /player endpoints are in beta. Spotify API changes may break any of these functions.&quot; +</span>
+                &quot;\nIf there are any issues please report them on GitHub.&quot; +
+                &quot; https://github.com/jzheng2017/spotify-web-api-wrapper&quot;);
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public DeviceCollection getAvailableDevices() {
+<span class="fc" id="L46">        logger.trace(&quot;Constructing HTTP call to fetch current user's available devices.&quot;);</span>
+<span class="fc" id="L47">        Call&lt;DeviceCollection&gt; httpCall = playerService.getAvailableDevices(&quot;Bearer &quot; + this.accessToken);</span>
+
+        try {
+<span class="fc" id="L50">            logger.info(&quot;Executing HTTP call to fetch current user's available devices.&quot;);</span>
+<span class="fc" id="L51">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L52">            Response&lt;DeviceCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L54">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L56">            logger.info(&quot;Available devices have been successfully fetched.&quot;);</span>
+<span class="fc" id="L57">            return response.body();</span>
+<span class="fc" id="L58">        } catch (IOException ex) {</span>
+<span class="fc" id="L59">            logger.error(&quot;HTTP request to fetch available devices has failed.&quot;);</span>
+<span class="fc" id="L60">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public PlayingContext getCurrentPlayingContext(Map&lt;String, String&gt; options) {
+<span class="fc" id="L66">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L68">        logger.trace(&quot;Constructing HTTP call to fetch current playing context.&quot;);</span>
+<span class="fc" id="L69">        Call&lt;PlayingContext&gt; httpCall = playerService.getCurrentPlayingContext(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L72">            logger.info(&quot;Executing HTTP call to fetch current playing context.&quot;);</span>
+<span class="fc" id="L73">            logger.debug(&quot;Fetching current playing context with following values: {}.&quot;, options);</span>
+<span class="fc" id="L74">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L75">            Response&lt;PlayingContext&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L77">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L79">            logger.info(&quot;Current playing context has been successfully fetched.&quot;);</span>
+<span class="fc" id="L80">            return response.body();</span>
+<span class="fc" id="L81">        } catch (IOException ex) {</span>
+<span class="fc" id="L82">            logger.error(&quot;HTTP request to fetch current playing context has failed.&quot;);</span>
+<span class="fc" id="L83">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public CursorBasedPaging&lt;PlayHistory&gt; getRecentlyPlayedTracks(Map&lt;String, String&gt; options) {
+<span class="fc" id="L89">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L91">        logger.trace(&quot;Constructing HTTP call to fetch current user's recently played tracks.&quot;);</span>
+<span class="fc" id="L92">        Call&lt;CursorBasedPaging&lt;PlayHistory&gt;&gt; httpCall = playerService.getRecentlyPlayedTracks(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L95">            logger.info(&quot;Executing HTTP call to fetch current user's recently played tracks.&quot;);</span>
+<span class="fc" id="L96">            logger.debug(&quot;Fetching recently played tracks with following values: {}.&quot;, options);</span>
+<span class="fc" id="L97">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L98">            Response&lt;CursorBasedPaging&lt;PlayHistory&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L100">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L102">            logger.info(&quot;Recently played tracks have been successfully fetched.&quot;);</span>
+<span class="fc" id="L103">            return response.body();</span>
+<span class="fc" id="L104">        } catch (IOException ex) {</span>
+<span class="fc" id="L105">            logger.error(&quot;HTTP request to fetch recently played tracks has failed.&quot;);</span>
+<span class="fc" id="L106">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public CurrentlyPlayingObject getCurrentlyPlayedObject(Map&lt;String, String&gt; options) {
+<span class="fc" id="L112">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L114">        logger.trace(&quot;Constructing HTTP call to fetch current user's currently played object.&quot;);</span>
+<span class="fc" id="L115">        Call&lt;CurrentlyPlayingObject&gt; httpCall = playerService.getCurrentlyPlayingObject(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L118">            logger.info(&quot;Executing HTTP call to fetch current user's currently played object.&quot;);</span>
+<span class="fc" id="L119">            logger.debug(&quot;Fetching currently played object with following values: {}.&quot;, options);</span>
+<span class="fc" id="L120">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L121">            Response&lt;CurrentlyPlayingObject&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L123">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L125">            logger.info(&quot;Currently played object has been successfully fetched.&quot;);</span>
+<span class="fc" id="L126">            return response.body();</span>
+<span class="fc" id="L127">        } catch (IOException ex) {</span>
+<span class="fc" id="L128">            logger.error(&quot;HTTP request to fetch currently played object has failed.&quot;);</span>
+<span class="fc" id="L129">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public void addItemToQueue(String uri, Map&lt;String, String&gt; options) {
+<span class="fc" id="L135">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L137">        logger.trace(&quot;Constructing HTTP call to add item to the queue.&quot;);</span>
+<span class="fc" id="L138">        Call&lt;Void&gt; httpCall = playerService.addItemToQueue(&quot;Bearer &quot; + this.accessToken, uri, options);</span>
+
+        try {
+<span class="fc" id="L141">            logger.info(&quot;Executing HTTP call to add item to the queue.&quot;);</span>
+<span class="fc" id="L142">            logger.debug(&quot;Adding item to the queue with following values: {}.&quot;, options);</span>
+<span class="fc" id="L143">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L144">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L146">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L148">            logger.info(&quot;Request to add an item to the queue has been completed.&quot;);</span>
+<span class="fc" id="L149">        } catch (IOException ex) {</span>
+<span class="fc" id="L150">            logger.error(&quot;HTTP request to add item to the queue has failed.&quot;);</span>
+<span class="fc" id="L151">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L152">        }</span>
+<span class="fc" id="L153">    }</span>
+
+    @Override
+    public void skipToNextTrack(Map&lt;String, String&gt; options) {
+<span class="fc" id="L157">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L159">        logger.trace(&quot;Constructing HTTP call to skip to the next track.&quot;);</span>
+<span class="fc" id="L160">        Call&lt;Void&gt; httpCall = playerService.skipToNextTrack(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L163">            logger.info(&quot;Executing HTTP call to skip to the next track.&quot;);</span>
+<span class="fc" id="L164">            logger.debug(&quot;Skipping to the next track with following values: {}.&quot;, options);</span>
+<span class="fc" id="L165">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L166">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L168">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L170">            logger.info(&quot;Request to skip to the next track has been completed.&quot;);</span>
+<span class="fc" id="L171">        } catch (IOException ex) {</span>
+<span class="fc" id="L172">            logger.error(&quot;HTTP request to skip to the next track has failed.&quot;);</span>
+<span class="fc" id="L173">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L174">        }</span>
+<span class="fc" id="L175">    }</span>
+
+    @Override
+    public void skipToPreviousTrack(Map&lt;String, String&gt; options) {
+<span class="fc" id="L179">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L181">        logger.trace(&quot;Constructing HTTP call to skip to the previous track.&quot;);</span>
+<span class="fc" id="L182">        Call&lt;Void&gt; httpCall = playerService.skipToPreviousTrack(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L185">            logger.info(&quot;Executing HTTP call to skip to the previous track.&quot;);</span>
+<span class="fc" id="L186">            logger.debug(&quot;Skipping to the previous track with following values: {}.&quot;, options);</span>
+<span class="fc" id="L187">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L188">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L190">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L192">            logger.info(&quot;Request to skip to the previous track has been completed.&quot;);</span>
+<span class="fc" id="L193">        } catch (IOException ex) {</span>
+<span class="fc" id="L194">            logger.error(&quot;HTTP request to skip to the previous track has failed.&quot;);</span>
+<span class="fc" id="L195">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L196">        }</span>
+<span class="fc" id="L197">    }</span>
+
+    @Override
+    public void pausePlayback(Map&lt;String, String&gt; options) {
+<span class="fc" id="L201">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L203">        logger.trace(&quot;Constructing HTTP call to pause user's playback.&quot;);</span>
+<span class="fc" id="L204">        Call&lt;Void&gt; httpCall = playerService.pausePlayback(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L207">            logger.info(&quot;Executing HTTP call to pause user's playback.&quot;);</span>
+<span class="fc" id="L208">            logger.debug(&quot;Pausing playback with following values: {}.&quot;, options);</span>
+<span class="fc" id="L209">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L210">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L212">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L214">            logger.info(&quot;Request to pause user's playback has been completed.&quot;);</span>
+<span class="fc" id="L215">        } catch (IOException ex) {</span>
+<span class="fc" id="L216">            logger.error(&quot;HTTP request to pause user's playback has failed.&quot;);</span>
+<span class="fc" id="L217">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L218">        }</span>
+<span class="fc" id="L219">    }</span>
+
+    @Override
+    public void jumpToPositionInCurrentTrack(int positionMs, Map&lt;String, String&gt; options) {
+<span class="fc bfc" id="L223" title="All 2 branches covered.">        if (positionMs &lt; 0) {</span>
+<span class="fc" id="L224">            final String errorMessage = &quot;Time position must be a positive number!&quot;;</span>
+<span class="fc" id="L225">            logger.error(errorMessage);</span>
+<span class="fc" id="L226">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="fc" id="L229">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L231">        logger.trace(&quot;Constructing HTTP call to jump to a position in the current track.&quot;);</span>
+<span class="fc" id="L232">        Call&lt;Void&gt; httpCall = playerService.jumpToPositionInCurrentTrack(&quot;Bearer &quot; + this.accessToken, positionMs, options);</span>
+
+        try {
+<span class="fc" id="L235">            logger.info(&quot;Executing HTTP call to jump to a position in the current track.&quot;);</span>
+<span class="fc" id="L236">            logger.debug(&quot;Jumping to position with following values: {}.&quot;, options);</span>
+<span class="fc" id="L237">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L238">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L240">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L242">            logger.info(&quot;Request to jump to position in the track has been completed.&quot;);</span>
+<span class="fc" id="L243">        } catch (IOException ex) {</span>
+<span class="fc" id="L244">            logger.error(&quot;HTTP request to jump to position in the track has failed.&quot;);</span>
+<span class="fc" id="L245">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L246">        }</span>
+<span class="fc" id="L247">    }</span>
+
+    @Override
+    public void setRepeatModePlayback(RepeatType repeatType, Map&lt;String, String&gt; options) {
+<span class="fc" id="L251">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L253">        logger.trace(&quot;Constructing HTTP call to set the repeat mode of the playback.&quot;);</span>
+<span class="fc" id="L254">        Call&lt;Void&gt; httpCall = playerService.setRepeatModePlayback(&quot;Bearer &quot; + this.accessToken, repeatType, options);</span>
+
+        try {
+<span class="fc" id="L257">            logger.info(&quot;Executing HTTP call to set the repeat mode of the playback.&quot;);</span>
+<span class="fc" id="L258">            logger.debug(&quot;Setting the repeat mode of the playback with following values: {}.&quot;, options);</span>
+<span class="fc" id="L259">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L260">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L262">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L264">            logger.info(&quot;Request to set the repeat mode of the playback has been completed.&quot;);</span>
+<span class="fc" id="L265">        } catch (IOException ex) {</span>
+<span class="fc" id="L266">            logger.error(&quot;HTTP request to set the repeat mode of the playback has failed.&quot;);</span>
+<span class="fc" id="L267">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L268">        }</span>
+<span class="fc" id="L269">    }</span>
+
+    @Override
+    public void setVolumePlayback(int volumePercent, Map&lt;String, String&gt; options) {
+<span class="fc" id="L273">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L275">        logger.trace(&quot;Constructing HTTP call to set the volume of the playback.&quot;);</span>
+<span class="fc" id="L276">        Call&lt;Void&gt; httpCall = playerService.setVolumePlayback(&quot;Bearer &quot; + this.accessToken, volumePercent, options);</span>
+
+        try {
+<span class="fc" id="L279">            logger.info(&quot;Executing HTTP call to set the volume of the playback.&quot;);</span>
+<span class="fc" id="L280">            logger.debug(&quot;Setting the volume of the playback with following values: {}.&quot;, options);</span>
+<span class="fc" id="L281">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L282">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L284">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L286">            logger.info(&quot;Request to set the volume of the playback has been completed.&quot;);</span>
+<span class="fc" id="L287">        } catch (IOException ex) {</span>
+<span class="fc" id="L288">            logger.error(&quot;HTTP request to set the volume of the playback has failed.&quot;);</span>
+<span class="fc" id="L289">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L290">        }</span>
+<span class="fc" id="L291">    }</span>
+
+    @Override
+    public void changePlaybackState(ChangePlaybackStateRequestBody requestBody) {
+<span class="fc" id="L295">        logger.trace(&quot;Constructing HTTP call to change the state of the playback.&quot;);</span>
+<span class="fc" id="L296">        Call&lt;Void&gt; httpCall = playerService.changePlaybackState(&quot;Bearer &quot; + this.accessToken, requestBody);</span>
+
+        try {
+<span class="fc" id="L299">            logger.info(&quot;Executing HTTP call to change the state of the playback.&quot;);</span>
+<span class="fc" id="L300">            logger.debug(&quot;Changing the state of the playback with following values: {}.&quot;, requestBody);</span>
+<span class="fc" id="L301">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L302">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L304">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L306">            logger.info(&quot;Request to change the state of the playback has been completed.&quot;);</span>
+<span class="fc" id="L307">        } catch (IOException ex) {</span>
+<span class="fc" id="L308">            logger.error(&quot;HTTP request to change the state of the playback has failed.&quot;);</span>
+<span class="fc" id="L309">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L310">        }</span>
+<span class="fc" id="L311">    }</span>
+
+    @Override
+    public void shufflePlayback(boolean shuffle, Map&lt;String, String&gt; options) {
+<span class="fc" id="L315">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L317">        logger.trace(&quot;Constructing HTTP call to toggle shuffle of the playback.&quot;);</span>
+<span class="fc" id="L318">        Call&lt;Void&gt; httpCall = playerService.shufflePlayback(&quot;Bearer &quot; + this.accessToken, shuffle, options);</span>
+
+        try {
+<span class="fc" id="L321">            logger.info(&quot;Executing HTTP call to toggle shuffle of the playback.&quot;);</span>
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">            logger.debug(&quot;Toggling shuffle {} of the playback with following values: {}.&quot;, shuffle ? &quot;on&quot; : &quot;off&quot;, options);</span>
+<span class="fc" id="L323">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L324">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L326">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L328">            logger.info(&quot;Request to toggle shuffle of the playback has been completed.&quot;);</span>
+<span class="fc" id="L329">        } catch (IOException ex) {</span>
+<span class="fc" id="L330">            logger.error(&quot;HTTP request to toggle shuffle of the playback has failed.&quot;);</span>
+<span class="fc" id="L331">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L332">        }</span>
+<span class="fc" id="L333">    }</span>
+
+    @Override
+    public void transferPlayback(TransferPlaybackRequestBody requestBody) {
+<span class="fc bfc" id="L337" title="All 6 branches covered.">        if (requestBody == null || requestBody.getDeviceIds() == null || requestBody.getDeviceIds().isEmpty()) {</span>
+<span class="fc" id="L338">            final String errorMessage = &quot;The request body has not been constructed correctly!&quot;;</span>
+<span class="fc" id="L339">            logger.error(errorMessage);</span>
+<span class="fc" id="L340">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="fc" id="L343">        logger.trace(&quot;Constructing HTTP call to transfer playback to devices.&quot;);</span>
+<span class="fc" id="L344">        Call&lt;Void&gt; httpCall = playerService.transferPlayback(&quot;Bearer &quot; + this.accessToken, requestBody);</span>
+
+        try {
+<span class="fc" id="L347">            logger.info(&quot;Executing HTTP call to transfer playback to devices.&quot;);</span>
+<span class="fc" id="L348">            logger.debug(&quot;Transferring playback to the following devices: {}&quot;, requestBody.getDeviceIds());</span>
+<span class="fc" id="L349">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L350">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L352">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.NO_CONTENT);</span>
+
+<span class="fc" id="L354">            logger.info(&quot;Request to transfer playback has been completed.&quot;);</span>
+<span class="fc" id="L355">        } catch (IOException ex) {</span>
+<span class="fc" id="L356">            logger.error(&quot;HTTP request to transfer playback has failed.&quot;);</span>
+<span class="fc" id="L357">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L358">        }</span>
+<span class="fc" id="L359">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

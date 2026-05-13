@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ArtistApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">ArtistApiRetrofit.java</span></div><h1>ArtistApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.AlbumType;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.ArtistApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.albums.AlbumSimplified;
+import spotify.models.artists.ArtistFull;
+import spotify.models.artists.ArtistFullCollection;
+import spotify.models.paging.Paging;
+import spotify.models.tracks.TrackFullCollection;
+import spotify.retrofit.services.ArtistService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class ArtistApiRetrofit implements ArtistApi {
+<span class="fc" id="L28">    private final Logger logger = LoggerFactory.getLogger(ArtistApiRetrofit.class);</span>
+    private final String accessToken;
+    private final ArtistService artistService;
+
+    public ArtistApiRetrofit(final String accessToken) {
+<span class="fc" id="L33">        this(accessToken, RetrofitHttpServiceFactory.getArtistService());</span>
+<span class="fc" id="L34">    }</span>
+
+<span class="fc" id="L36">    public ArtistApiRetrofit(final String accessToken, final ArtistService artistService) {</span>
+<span class="fc" id="L37">        this.accessToken = accessToken;</span>
+<span class="fc" id="L38">        this.artistService = artistService;</span>
+<span class="fc" id="L39">    }</span>
+
+    @Override
+    public ArtistFull getArtist(String artistId) {
+<span class="fc" id="L43">        logger.trace(&quot;Constructing HTTP call to fetch an artist.&quot;);</span>
+<span class="fc" id="L44">        Call&lt;ArtistFull&gt; httpCall = artistService.getArtist(&quot;Bearer &quot; + this.accessToken, artistId);</span>
+
+        try {
+<span class="fc" id="L47">            logger.info(&quot;Executing HTTP call to fetch an artist.&quot;);</span>
+<span class="fc" id="L48">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L49">            Response&lt;ArtistFull&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L51">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L53">            logger.info(&quot;Artist has been successfully fetched.&quot;);</span>
+<span class="fc" id="L54">            return response.body();</span>
+<span class="fc" id="L55">        } catch (IOException e) {</span>
+<span class="fc" id="L56">            logger.error(&quot;Fetching artist has failed.&quot;);</span>
+<span class="fc" id="L57">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;AlbumSimplified&gt; getArtistAlbums(String artistId, List&lt;AlbumType&gt; listOfAlbumTypes, Map&lt;String, String&gt; options) {
+<span class="fc" id="L63">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L65">        String albumTypesWithCommaDelimiter = listOfAlbumTypes.stream()</span>
+<span class="fc" id="L66">                .map(String::valueOf)</span>
+<span class="fc" id="L67">                .collect(Collectors.joining(&quot;,&quot;));</span>
+
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (!albumTypesWithCommaDelimiter.isEmpty()) {</span>
+<span class="fc" id="L70">            options.put(&quot;include_groups&quot;, albumTypesWithCommaDelimiter);</span>
+        }
+
+<span class="fc" id="L73">        logger.trace(&quot;Constructing HTTP call to fetch albums of an artist.&quot;);</span>
+<span class="fc" id="L74">        Call&lt;Paging&lt;AlbumSimplified&gt;&gt; httpCall = artistService.getArtistAlbums(&quot;Bearer &quot; + this.accessToken, artistId, options);</span>
+
+        try {
+<span class="fc" id="L77">            logger.info(&quot;Executing HTTP call to fetch albums of artist.&quot;);</span>
+<span class="fc" id="L78">            logger.debug(&quot;Fetching artist {} albums with following values: {}.&quot;, artistId, options);</span>
+<span class="fc" id="L79">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L80">            Response&lt;Paging&lt;AlbumSimplified&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L82">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L84">            logger.info(&quot;Artist albums has been successfully fetched.&quot;);</span>
+<span class="fc" id="L85">            return response.body();</span>
+<span class="fc" id="L86">        } catch (IOException e) {</span>
+<span class="fc" id="L87">            logger.error(&quot;Fetching artist albums has failed.&quot;);</span>
+<span class="fc" id="L88">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public TrackFullCollection getArtistTopTracks(String artistId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L94">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L96">        logger.trace(&quot;Constructing HTTP call to fetch an artist top tracks.&quot;);</span>
+<span class="fc" id="L97">        Call&lt;TrackFullCollection&gt; httpCall = artistService.getArtistTopTracks(&quot;Bearer &quot; + this.accessToken, artistId, options);</span>
+
+        try {
+<span class="fc" id="L100">            logger.info(&quot;Executing HTTP call to fetch an artist top tracks.&quot;);</span>
+<span class="fc" id="L101">            logger.debug(&quot;Fetching artist {} top tracks with following values: {}.&quot;, artistId, options);</span>
+<span class="fc" id="L102">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L103">            Response&lt;TrackFullCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L105">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L107">            logger.info(&quot;Artist top tracks have been successfully fetched.&quot;);</span>
+<span class="fc" id="L108">            return response.body();</span>
+<span class="fc" id="L109">        } catch (IOException e) {</span>
+<span class="fc" id="L110">            logger.error(&quot;Fetching artist top tracks has failed.&quot;);</span>
+<span class="fc" id="L111">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public ArtistFullCollection getRelatedArtists(String artistId) {
+<span class="fc" id="L117">        logger.trace(&quot;Constructing HTTP call to fetch a related artists.&quot;);</span>
+<span class="fc" id="L118">        Call&lt;ArtistFullCollection&gt; httpCall = artistService.getRelatedArtists(&quot;Bearer &quot; + this.accessToken, artistId);</span>
+
+        try {
+<span class="fc" id="L121">            logger.info(&quot;Executing HTTP call to fetch related artists.&quot;);</span>
+<span class="fc" id="L122">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L123">            Response&lt;ArtistFullCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L125">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L127">            logger.info(&quot;Related artist has been successfully fetched.&quot;);</span>
+<span class="fc" id="L128">            return response.body();</span>
+<span class="fc" id="L129">        } catch (IOException e) {</span>
+<span class="fc" id="L130">            logger.error(&quot;Fetching related artists has failed.&quot;);</span>
+<span class="fc" id="L131">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public ArtistFullCollection getArtists(List&lt;String&gt; listOfArtistIds) {
+<span class="fc" id="L137">        String artistIdsWithCommaDelimiter = String.join(&quot;,&quot;, listOfArtistIds);</span>
+
+<span class="fc" id="L139">        logger.trace(&quot;Constructing HTTP call to fetch multiple artists.&quot;);</span>
+<span class="fc" id="L140">        Call&lt;ArtistFullCollection&gt; httpCall = artistService.getArtists(&quot;Bearer &quot; + this.accessToken, artistIdsWithCommaDelimiter);</span>
+
+        try {
+<span class="fc" id="L143">            logger.info(&quot;Executing HTTP call to fetch multiple artists.&quot;);</span>
+<span class="fc" id="L144">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L145">            Response&lt;ArtistFullCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L147">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L149">            logger.info(&quot;Artists has been successfully fetched.&quot;);</span>
+<span class="fc" id="L150">            return response.body();</span>
+<span class="fc" id="L151">        } catch (IOException e) {</span>
+<span class="fc" id="L152">            logger.error(&quot;Fetching artists has failed.&quot;);</span>
+<span class="fc" id="L153">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

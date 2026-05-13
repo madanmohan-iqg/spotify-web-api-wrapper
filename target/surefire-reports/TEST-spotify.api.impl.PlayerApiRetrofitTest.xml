@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="spotify.api.impl.PlayerApiRetrofitTest" time="0.275" tests="64" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="sun.desktop" value="windows"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.specification.version" value="11"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Calcutta"/>
+    <property name="java.vm.specification.version" value="11"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-11\bin"/>
+    <property name="sun.java.command" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813 2026-05-13T16-41-43_765-jvmRun1 surefire1918498082728030864tmp surefire_04042247462900300180tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\test_agent_service\spotify-web-api-wrapper-main\target\test-classes;D:\test_agent_service\spotify-web-api-wrapper-main\target\classes;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\retrofit\2.9.0\retrofit-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okhttp3\okhttp\3.14.9\okhttp-3.14.9.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\okio\okio\1.17.2\okio-1.17.2.jar;C:\Users\madanmohan.g\.m2\repository\com\squareup\retrofit2\converter-gson\2.9.0\converter-gson-2.9.0.jar;C:\Users\madanmohan.g\.m2\repository\com\google\code\gson\gson\2.8.5\gson-2.8.5.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.7.2\junit-jupiter-engine-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-engine\1.7.2\junit-platform-engine-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\platform\junit-platform-commons\1.7.2\junit-platform-commons-1.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.7.2\junit-jupiter-api-5.7.2.jar;C:\Users\madanmohan.g\.m2\repository\org\mockito\mockito-core\5.2.0\mockito-core-5.2.0.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy\1.14.1\byte-buddy-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.1\byte-buddy-agent-1.14.1.jar;C:\Users\madanmohan.g\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-log4j12\2.0.0-alpha2\slf4j-log4j12-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\org\slf4j\slf4j-api\2.0.0-alpha2\slf4j-api-2.0.0-alpha2.jar;C:\Users\madanmohan.g\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\madanmohan.g"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-11"/>
+    <property name="file.separator" value="\"/>
+    <property name="style.color" value="always"/>
+    <property name="basedir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="surefire.real.class.path" value="C:\Users\madanmohan.g\AppData\Local\Temp\surefire7570993207262221813\surefirebooter7646203732290726869.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="11.0.29+8-LTS-387"/>
+    <property name="user.name" value="madanmohan.g"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="18.9"/>
+    <property name="maven.ext.class.path" value="D:\IntelliJ\IntelliJ IDEA 2026.1\plugins\maven\lib\intellij.maven.rt\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\MADANM~1.G\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2026.1"/>
+    <property name="java.version" value="11.0.29"/>
+    <property name="user.dir" value="D:\test_agent_service\spotify-web-api-wrapper-main"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-11\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk1.8.0_202\bin;C:\Program Files\Java\jdk-17\bin;C:\Program Files\Java\jdk-10.0.2\bin;C:\Program Files\Java\jdk-21\bin;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;D:\Training\Oracle_Module\app\oracle\product\11.2.0\server\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Tools\sonarqube-25.10.0.114319\bin;C:\Tools\sonar-scanner-7.3.0.5189-windows-x64\bin;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;D:\Softwares\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Us;C:\apache-maven-3.9.15\bin;C:\Users\madanmohan.g\.local\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\madanmohan.g\AppData\Local\Programs\Python\Python312\;C:\Users\madanmohan.g\AppData\Local\Microsoft\WindowsApps;.;C:\Users\madanmohan.g\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\madanmohan.g\AppData\Local\Programs\Zed\bin;C:\Users\madanmohan.g\AppData\Local\GitHubDesktop\bin;C:\Program Files\nvm;C:\nvm4w\nodejs;C:\Users\madanmohan.g\AppData\Roaming\npm;C:\Users\madanmohan.g\bin;D:\IntelliJ\IntelliJ IDEA 2026.1\bin;D:\PyCharm 2026.1\bin;;."/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.vm.version" value="11.0.29+8-LTS-387"/>
+    <property name="java.specification.maintenance.version" value="3"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:\Users\madanmohan.g\.m2\repository"/>
+    <property name="java.class.version" value="55.0"/>
+  </properties>
+  <testcase name="setVolumePlaybackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.092">
+    <system-out><![CDATA[1925 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1931 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the volume of the playback.
+1931 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+1932 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackThrowsIllegalArgumentExceptionWhenDeviceIdListIsEmpty" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[1939 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1940 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - The request body has not been constructed correctly!
+]]></system-out>
+  </testcase>
+  <testcase name="skipToNextTrackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1941 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1942 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+1942 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the next track.
+1942 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1942 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to skip to the next track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="setVolumePlaybackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1943 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1944 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the volume of the playback.
+1944 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to set the volume of the playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getAvailableDevicesThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1944 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1945 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's available devices.
+1945 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to fetch available devices has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="shufflePlaybackStateExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1946 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1946 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to toggle shuffle of the playback.
+1946 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1946 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to toggle shuffle of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToQueueExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1946 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1948 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to add item to the queue.
+1948 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1948 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to add an item to the queue has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentlyPlayedObjectThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1949 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1949 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's currently played object.
+1950 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to fetch currently played object has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="changePlaybackStateExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1950 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1951 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to change the state of the playback.
+1951 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1951 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to change the state of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToPreviousTrackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1952 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1953 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the previous track.
+1953 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1953 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to skip to the previous track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="changePlaybackStateThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1954 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1955 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to change the state of the playback.
+1955 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to change the state of the playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="setVolumePlaybackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1956 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1957 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+1957 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the volume of the playback.
+1957 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1957 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to set the volume of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getRecentlyPlayedTracksExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1957 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1958 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's recently played tracks.
+1958 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Recently played tracks have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="getRecentlyPlayedTracksThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1960 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1961 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's recently played tracks.
+1961 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to fetch recently played tracks has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="jumpToPositionInCurrentTrackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1962 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1964 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to jump to a position in the current track.
+1964 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+1964 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="shufflePlaybackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1966 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1967 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to toggle shuffle of the playback.
+1967 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to toggle shuffle of the playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="shufflePlaybackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1967 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1969 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to toggle shuffle of the playback.
+1969 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1969 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to toggle shuffle of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentlyPlayedObjectThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1969 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1970 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's currently played object.
+1970 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+1971 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToQueueUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1971 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1971 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+1971 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to add item to the queue.
+1971 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1971 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to add an item to the queue has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToNextTrackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1972 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1973 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the next track.
+1973 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+1974 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1975 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1977 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to transfer playback to devices.
+1977 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+1977 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="jumpToPositionInCurrentTrackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1980 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1981 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to jump to a position in the current track.
+1981 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1981 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to jump to position in the track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="jumpToPositionInCurrentTrackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1983 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1984 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to jump to a position in the current track.
+1985 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to jump to position in the track has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentlyPlayedObjectContextUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1985 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1987 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+1987 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's currently played object.
+1987 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Currently played object has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToQueueThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1989 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1990 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to add item to the queue.
+1990 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+1990 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="addItemToQueueThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[1991 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1992 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to add item to the queue.
+1992 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to add item to the queue has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToPreviousTrackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1993 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1994 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+1994 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the previous track.
+1994 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+1994 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to skip to the previous track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToPreviousTrackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[1996 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+1997 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the previous track.
+1997 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to skip to the previous track has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="setRepeatModePlaybackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[1999 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2001 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the repeat mode of the playback.
+2001 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2001 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to set the repeat mode of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getRecentlyPlayedTracksReturnsPlayingContextWhenSuccessful" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2002 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2004 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's recently played tracks.
+2004 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Recently played tracks have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="pausePlaybackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2006 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2007 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to pause user's playback.
+2007 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2007 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to pause user's playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2008 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2009 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to transfer playback to devices.
+2009 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2009 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to transfer playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentPlayingContextThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2010 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2012 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current playing context.
+2012 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to fetch current playing context has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="changePlaybackStateThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2014 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2015 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to change the state of the playback.
+2015 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+2016 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentPlayingContextReturnsPlayingContextWhenSuccessful" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2017 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2018 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current playing context.
+2018 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Current playing context has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToPreviousTrackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2020 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2021 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the previous track.
+2021 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+2023 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="pausePlaybackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2024 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2024 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to pause user's playback.
+2024 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to pause user's playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackThrowsIllegalArgumentExceptionWhenRequestBodyIsNull" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[2025 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2026 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - The request body has not been constructed correctly!
+]]></system-out>
+  </testcase>
+  <testcase name="setVolumePlaybackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[2027 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2027 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the volume of the playback.
+2027 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2027 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to set the volume of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentPlayingContextUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2028 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2029 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2029 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current playing context.
+2029 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Current playing context has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2031 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2031 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to transfer playback to devices.
+2032 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2032 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to transfer playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="jumpToPositionInCurrentTrackThrowsIllegalArgumentExceptionWhenPositionMsIsNegative" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2033 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2035 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - Time position must be a positive number!
+]]></system-out>
+  </testcase>
+  <testcase name="skipToNextTrackExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2036 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2037 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the next track.
+2037 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2037 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to skip to the next track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="pausePlaybackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2039 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2039 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2040 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to pause user's playback.
+2040 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2040 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to pause user's playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getRecentlyPlayedTracksThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2041 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2043 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's recently played tracks.
+2043 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2044 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="getAvailableDevicesUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2046 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2047 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's available devices.
+2047 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Available devices have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="getAvailableDevicesExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2049 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2050 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's available devices.
+2050 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Available devices have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="pausePlaybackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2052 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2054 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to pause user's playback.
+2054 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+2055 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="changePlaybackStateUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2057 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2058 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to change the state of the playback.
+2058 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2058 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to change the state of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="getAvailableDevicesThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2060 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2063 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's available devices.
+2063 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2063 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="shufflePlaybackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.009">
+    <system-out><![CDATA[2066 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2071 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to toggle shuffle of the playback.
+2072 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+2072 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="jumpToPositionInCurrentTrackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2074 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2075 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2075 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to jump to a position in the current track.
+2075 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2075 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to jump to position in the track has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="setRepeatModePlaybackUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2077 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2078 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2078 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the repeat mode of the playback.
+2078 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 200.
+2078 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Request to set the repeat mode of the playback has been completed.
+]]></system-out>
+  </testcase>
+  <testcase name="skipToNextTrackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2080 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2081 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to skip to the next track.
+2081 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to skip to the next track has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getRecentlyPlayedTracksContextUsesCorrectValuesToCreateHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2083 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2084 [main] WARN  spotify.utils.ValidatorUtil  - A null value options has been passed in! An empty hashmap has now been assigned to it.
+2084 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's recently played tracks.
+2084 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Recently played tracks have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentlyPlayedObjectReturnsPlayingContextWhenSuccessful" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.005">
+    <system-out><![CDATA[2087 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2089 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's currently played object.
+2089 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Currently played object has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentlyPlayedObjectExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2091 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2092 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's currently played object.
+2092 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Currently played object has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="setRepeatModePlaybackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.002">
+    <system-out><![CDATA[2094 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2094 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the repeat mode of the playback.
+2095 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to set the repeat mode of the playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackThrowsHttpRequestFailedWhenHttpFails" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[2097 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2097 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to transfer playback to devices.
+2097 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - HTTP request to transfer playback has failed.
+]]></system-out>
+  </testcase>
+  <testcase name="getAvailableDevicesReturnsDeviceCollectionWhenSuccessful" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.001">
+    <system-out><![CDATA[2098 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2099 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current user's available devices.
+2099 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Available devices have been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentPlayingContextThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2100 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2102 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current playing context.
+2102 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 200. Actual status code: 400.
+2103 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+  <testcase name="transferPlaybackThrowsIllegalArgumentExceptionWhenDeviceIdListIsNull" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2105 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2107 [main] ERROR spotify.api.impl.PlayerApiRetrofit  - The request body has not been constructed correctly!
+]]></system-out>
+  </testcase>
+  <testcase name="getCurrentPlayingContextExecutesHttpCall" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.003">
+    <system-out><![CDATA[2108 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2109 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to fetch current playing context.
+2109 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Current playing context has been successfully fetched.
+]]></system-out>
+  </testcase>
+  <testcase name="setRepeatModePlaybackThrowsSpotifyActionFailedExceptionWhenError" classname="spotify.api.impl.PlayerApiRetrofitTest" time="0.004">
+    <system-out><![CDATA[2112 [main] WARN  spotify.api.impl.PlayerApiRetrofit  - The /player endpoints are in beta. Spotify API changes may break any of these functions.
+If there are any issues please report them on GitHub. https://github.com/jzheng2017/spotify-web-api-wrapper
+2114 [main] INFO  spotify.api.impl.PlayerApiRetrofit  - Executing HTTP call to set the repeat mode of the playback.
+2114 [main] WARN  spotify.utils.ResponseChecker  - HTTP request has not returned the expected status code. This may mean that the request has not been handled correctly. Expected status code: 204. Actual status code: 400.
+2115 [main] ERROR spotify.utils.ResponseChecker  - HTTP request to Spotify's server has not been fulfilled correctly. Spotify has returned status code 400 with the message: "Something went wrong".
+]]></system-out>
+  </testcase>
+</testsuite>

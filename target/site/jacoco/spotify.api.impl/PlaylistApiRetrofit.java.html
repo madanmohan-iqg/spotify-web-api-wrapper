@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlaylistApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">PlaylistApiRetrofit.java</span></div><h1>PlaylistApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.PlaylistApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.generic.Image;
+import spotify.models.paging.Paging;
+import spotify.models.playlists.PlaylistFull;
+import spotify.models.playlists.PlaylistSimplified;
+import spotify.models.playlists.PlaylistTrack;
+import spotify.models.playlists.Snapshot;
+import spotify.models.playlists.requests.*;
+import spotify.retrofit.services.PlaylistService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+public class PlaylistApiRetrofit implements PlaylistApi {
+<span class="fc" id="L30">    private final Logger logger = LoggerFactory.getLogger(PlaylistApiRetrofit.class);</span>
+    private final String accessToken;
+    private final PlaylistService playlistService;
+
+
+    public PlaylistApiRetrofit(final String accessToken) {
+<span class="fc" id="L36">        this(accessToken, RetrofitHttpServiceFactory.getPlaylistService());</span>
+<span class="fc" id="L37">    }</span>
+
+<span class="fc" id="L39">    public PlaylistApiRetrofit(final String accessToken, final PlaylistService playlistService) {</span>
+<span class="fc" id="L40">        this.accessToken = accessToken;</span>
+<span class="fc" id="L41">        this.playlistService = playlistService;</span>
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public Paging&lt;PlaylistSimplified&gt; getPlaylists(Map&lt;String, String&gt; options) {
+<span class="fc" id="L46">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L48">        logger.trace(&quot;Constructing HTTP call to fetch current user's playlists.&quot;);</span>
+<span class="fc" id="L49">        Call&lt;Paging&lt;PlaylistSimplified&gt;&gt; httpCall = playlistService.getPlaylists(&quot;Bearer &quot; + this.accessToken, options);</span>
+
+        try {
+<span class="fc" id="L52">            logger.info(&quot;Executing HTTP call to fetch current user's playlists.&quot;);</span>
+<span class="fc" id="L53">            logger.debug(&quot;Fetching playlists with following parameter values: {}.&quot;, options);</span>
+<span class="fc" id="L54">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L55">            Response&lt;Paging&lt;PlaylistSimplified&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L57">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L59">            logger.info(&quot;Playlists have been successfully fetched&quot;);</span>
+<span class="fc" id="L60">            return response.body();</span>
+<span class="fc" id="L61">        } catch (IOException ex) {</span>
+<span class="fc" id="L62">            logger.error(&quot;HTTP request to fetch playlists has failed.&quot;);</span>
+<span class="fc" id="L63">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;PlaylistSimplified&gt; getUserPlaylists(String userId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L69">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L71">        logger.trace(&quot;Constructing HTTP call to fetch a user's playlists.&quot;);</span>
+<span class="fc" id="L72">        Call&lt;Paging&lt;PlaylistSimplified&gt;&gt; httpCall = playlistService.getUserPlaylists(&quot;Bearer &quot; + this.accessToken, userId, options);</span>
+
+        try {
+<span class="fc" id="L75">            logger.info(&quot;Executing HTTP call to fetch a user's playlists.&quot;);</span>
+<span class="fc" id="L76">            logger.debug(&quot;Fetching playlists from user {} with the following parameter values: {}.&quot;, userId, options);</span>
+<span class="fc" id="L77">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L78">            Response&lt;Paging&lt;PlaylistSimplified&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L80">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L82">            logger.info(&quot;Playlists have been successfully fetched&quot;);</span>
+<span class="fc" id="L83">            return response.body();</span>
+<span class="fc" id="L84">        } catch (IOException ex) {</span>
+<span class="fc" id="L85">            logger.error(&quot;HTTP request to fetch playlists has failed.&quot;);</span>
+<span class="fc" id="L86">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public List&lt;Image&gt; getPlaylistCoverImages(String playlistId) {
+<span class="fc" id="L92">        logger.trace(&quot;Constructing HTTP call to fetch a playlist cover images.&quot;);</span>
+<span class="fc" id="L93">        Call&lt;List&lt;Image&gt;&gt; httpCall = playlistService.getPlaylistCoverImages(&quot;Bearer &quot; + this.accessToken, playlistId);</span>
+
+        try {
+<span class="fc" id="L96">            logger.info(&quot;Executing HTTP call to fetch a playlist cover images.&quot;);</span>
+<span class="fc" id="L97">            logger.debug(&quot;Fetching playlist cover images with the playlist id: {}.&quot;, playlistId);</span>
+<span class="fc" id="L98">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L99">            Response&lt;List&lt;Image&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L101">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L103">            logger.info(&quot;Playlist cover images have been successfully fetched&quot;);</span>
+<span class="fc" id="L104">            return response.body();</span>
+<span class="fc" id="L105">        } catch (IOException ex) {</span>
+<span class="fc" id="L106">            logger.error(&quot;HTTP request to fetch playlist cover images has failed.&quot;);</span>
+<span class="fc" id="L107">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public PlaylistFull getPlaylist(String playlistId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L113">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L115">        logger.trace(&quot;Constructing HTTP call to fetch a playlist.&quot;);</span>
+<span class="fc" id="L116">        Call&lt;PlaylistFull&gt; httpCall = playlistService.getPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, options);</span>
+
+        try {
+<span class="fc" id="L119">            logger.info(&quot;Executing HTTP call to fetch a playlist.&quot;);</span>
+<span class="fc" id="L120">            logger.debug(&quot;Fetching playlist with the playlist id: {}, with the following parameter values: {}.&quot;, playlistId, options);</span>
+<span class="fc" id="L121">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L122">            Response&lt;PlaylistFull&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L124">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L126">            logger.info(&quot;Playlist has been successfully fetched&quot;);</span>
+<span class="fc" id="L127">            return response.body();</span>
+<span class="fc" id="L128">        } catch (IOException ex) {</span>
+<span class="fc" id="L129">            logger.error(&quot;HTTP request to fetch playlist has failed.&quot;);</span>
+<span class="fc" id="L130">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public Paging&lt;PlaylistTrack&gt; getPlaylistTracks(String playlistId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L136">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L138">        logger.trace(&quot;Constructing HTTP call to fetch tracks of a playlist.&quot;);</span>
+<span class="fc" id="L139">        Call&lt;Paging&lt;PlaylistTrack&gt;&gt; httpCall = playlistService.getPlaylistTracks(&quot;Bearer &quot; + this.accessToken, playlistId, options);</span>
+
+        try {
+<span class="fc" id="L142">            logger.info(&quot;Executing HTTP call to fetch tracks of a playlist.&quot;);</span>
+<span class="fc" id="L143">            logger.debug(&quot;Fetching tracks of a playlist with the playlist id: {}, with the following parameter values: {}.&quot;, playlistId, options);</span>
+<span class="fc" id="L144">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L145">            Response&lt;Paging&lt;PlaylistTrack&gt;&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L147">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L149">            logger.info(&quot;Tracks has been successfully fetched&quot;);</span>
+<span class="fc" id="L150">            return response.body();</span>
+<span class="fc" id="L151">        } catch (IOException ex) {</span>
+<span class="fc" id="L152">            logger.error(&quot;HTTP request to fetch tracks has failed.&quot;);</span>
+<span class="fc" id="L153">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public void addItemToPlaylist(List&lt;String&gt; listOfObjectUris, String playlistId, int startPositionToInsert) {
+<span class="fc" id="L159">        final AddItemPlaylistRequestBody requestBody = new AddItemPlaylistRequestBody(listOfObjectUris, startPositionToInsert);</span>
+
+<span class="fc" id="L161">        logger.trace(&quot;Constructing HTTP call to add items to a playlist.&quot;);</span>
+<span class="fc" id="L162">        Call&lt;Void&gt; httpCall = playlistService.addItemToPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, requestBody);</span>
+
+        try {
+<span class="fc" id="L165">            logger.info(&quot;Executing HTTP call to add items to a playlist.&quot;);</span>
+<span class="fc" id="L166">            logger.debug(&quot;Adding the following items to the playlist: {} from position {}.&quot;, playlistId, startPositionToInsert);</span>
+<span class="fc" id="L167">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L168">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L170">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.CREATED);</span>
+
+<span class="fc" id="L172">            logger.info(&quot;Items have been successfully added to the playlist&quot;);</span>
+<span class="fc" id="L173">        } catch (IOException ex) {</span>
+<span class="fc" id="L174">            logger.error(&quot;HTTP request to add items to the playlist has failed.&quot;);</span>
+<span class="fc" id="L175">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L176">        }</span>
+<span class="fc" id="L177">    }</span>
+
+    @Override
+    public void createPlaylist(String userId, CreateUpdatePlaylistRequestBody requestBody) {
+<span class="pc bpc" id="L181" title="1 of 8 branches missed.">        if (userId == null || requestBody.getName() == null || userId.isEmpty() || requestBody.getName().isEmpty()) {</span>
+<span class="fc" id="L182">            final String errorMessage = &quot;Required parameters are empty!&quot;;</span>
+<span class="fc" id="L183">            logger.error(errorMessage);</span>
+<span class="fc" id="L184">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="fc" id="L187">        logger.trace(&quot;Constructing HTTP call to create a playlist.&quot;);</span>
+<span class="fc" id="L188">        Call&lt;Void&gt; httpCall = playlistService.createPlaylist(&quot;Bearer &quot; + this.accessToken, userId, requestBody);</span>
+
+        try {
+<span class="fc" id="L191">            logger.info(&quot;Executing HTTP call to create a playlist.&quot;);</span>
+<span class="fc" id="L192">            logger.debug(</span>
+                    &quot;Creating a playlist with the name: {} and description: {}. The playlist is {} and {}.&quot;,
+<span class="fc" id="L194">                    requestBody.getName(),</span>
+<span class="fc" id="L195">                    requestBody.getDescription(),</span>
+<span class="pc bpc" id="L196" title="1 of 2 branches missed.">                    requestBody.isPublic() ? &quot;public&quot; : &quot;private&quot;,</span>
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">                    requestBody.isCollaborative() ? &quot;collaborative&quot; : &quot;not collaborative&quot;);</span>
+<span class="fc" id="L198">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L199">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L201">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.CREATED);</span>
+
+<span class="fc" id="L203">            logger.info(&quot;Playlist has been successfully created.&quot;);</span>
+<span class="fc" id="L204">        } catch (IOException ex) {</span>
+<span class="fc" id="L205">            logger.error(&quot;HTTP request to create a playlist has failed.&quot;);</span>
+<span class="fc" id="L206">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L207">        }</span>
+<span class="fc" id="L208">    }</span>
+
+    @Override
+    public void updatePlaylist(String playlistId, CreateUpdatePlaylistRequestBody requestBody) {
+<span class="fc bfc" id="L212" title="All 4 branches covered.">        if (playlistId == null || playlistId.isEmpty()) {</span>
+<span class="fc" id="L213">            final String errorMessage = &quot;Playlist id can not be empty!&quot;;</span>
+<span class="fc" id="L214">            logger.error(errorMessage);</span>
+<span class="fc" id="L215">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="fc" id="L218">        logger.trace(&quot;Constructing HTTP call to update a playlist.&quot;);</span>
+<span class="fc" id="L219">        Call&lt;Void&gt; httpCall = playlistService.updatePlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, requestBody);</span>
+
+        try {
+<span class="fc" id="L222">            logger.info(&quot;Executing HTTP call to update a playlist.&quot;);</span>
+<span class="fc" id="L223">            logger.debug(</span>
+                    &quot;Updating playlist {} with the name: {} and description: {}. The playlist is {} and {}.&quot;,
+                    playlistId,
+<span class="fc" id="L226">                    requestBody.getName(),</span>
+<span class="fc" id="L227">                    requestBody.getDescription(),</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">                    requestBody.isPublic() ? &quot;public&quot; : &quot;private&quot;,</span>
+<span class="pc bpc" id="L229" title="1 of 2 branches missed.">                    requestBody.isCollaborative() ? &quot;collaborative&quot; : &quot;not collaborative&quot;);</span>
+<span class="fc" id="L230">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L231">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L233">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L235">            logger.info(&quot;Playlist has been successfully updated.&quot;);</span>
+<span class="fc" id="L236">        } catch (IOException ex) {</span>
+<span class="fc" id="L237">            logger.error(&quot;HTTP request to update a playlist has failed.&quot;);</span>
+<span class="fc" id="L238">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L239">        }</span>
+<span class="fc" id="L240">    }</span>
+
+    @Override
+    public Snapshot reorderPlaylistItems(String playlistId, ReorderPlaylistItemsRequestBody requestBody) {
+<span class="fc" id="L244">        validateParametersReorderFunction(playlistId, requestBody);</span>
+
+<span class="fc" id="L246">        logger.trace(&quot;Constructing HTTP call to reorder items of a playlist.&quot;);</span>
+<span class="fc" id="L247">        Call&lt;Snapshot&gt; httpCall = playlistService.reorderPlaylistItems(&quot;Bearer &quot; + this.accessToken, playlistId, requestBody);</span>
+
+        try {
+<span class="fc" id="L250">            logger.info(&quot;Executing HTTP call to reorder items of a playlist.&quot;);</span>
+<span class="fc" id="L251">            logger.debug(</span>
+                    &quot;Reordering items of playlist {} with snapshot id {} from start position {} with range of {} length and insert it in position {} &quot;,
+<span class="fc" id="L253">                    playlistId, requestBody.getSnapshotId(), requestBody.getRangeStart(), requestBody.getRangeLength(), requestBody.getInsertBefore()</span>
+            );
+<span class="fc" id="L255">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L256">            Response&lt;Snapshot&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L258">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L260">            logger.info(&quot;Playlist has been successfully reordered.&quot;);</span>
+<span class="fc" id="L261">            return response.body();</span>
+<span class="fc" id="L262">        } catch (IOException ex) {</span>
+<span class="fc" id="L263">            logger.error(&quot;HTTP request to reorder a playlist has failed.&quot;);</span>
+<span class="fc" id="L264">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    @Override
+    public void replacePlaylistItems(String playlistId, List&lt;String&gt; listOfItemUris) {
+<span class="fc bfc" id="L270" title="All 4 branches covered.">        if (playlistId == null || playlistId.isEmpty()) {</span>
+<span class="fc" id="L271">            final String errorMessage = &quot;Playlist id is empty!&quot;;</span>
+<span class="fc" id="L272">            logger.error(errorMessage);</span>
+<span class="fc" id="L273">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="fc" id="L276">        logger.trace(&quot;Constructing HTTP call to replace items of a playlist.&quot;);</span>
+<span class="fc" id="L277">        Call&lt;Void&gt; httpCall = playlistService.replacePlaylistItems(&quot;Bearer &quot; + this.accessToken, playlistId, new ReplacePlaylistItemsRequestBody(listOfItemUris));</span>
+
+        try {
+<span class="fc" id="L280">            logger.info(&quot;Executing HTTP call to replace items of a playlist.&quot;);</span>
+<span class="fc" id="L281">            logger.debug(&quot;Replacing items of playlist {} with the following items: {}&quot;, playlistId, listOfItemUris);</span>
+<span class="fc" id="L282">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L283">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L285">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.CREATED);</span>
+
+<span class="fc" id="L287">            logger.info(&quot;Playlist has been successfully replaced.&quot;);</span>
+<span class="fc" id="L288">        } catch (IOException ex) {</span>
+<span class="fc" id="L289">            logger.error(&quot;HTTP request to replace a playlist has failed.&quot;);</span>
+<span class="fc" id="L290">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L291">        }</span>
+<span class="fc" id="L292">    }</span>
+
+    @Override
+    public void uploadCoverImageToPlaylist(String playlistId, String base64EncodedJpegImage) {
+<span class="fc bfc" id="L296" title="All 8 branches covered.">        if (playlistId == null || base64EncodedJpegImage == null || playlistId.isEmpty() || base64EncodedJpegImage.isEmpty()) {</span>
+<span class="fc" id="L297">            final String errorMessage = &quot;Required parameters are empty!&quot;;</span>
+<span class="fc" id="L298">            logger.error(errorMessage);</span>
+<span class="fc" id="L299">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+        //this is done because Retrofit converts @Body automatically to json, by passing in a RequestBody with media type text/plain it will not be converted to json
+<span class="fc" id="L303">        logger.trace(&quot;Creating OkHttp3 request body with text/plain media type&quot;);</span>
+<span class="fc" id="L304">        final RequestBody requestBody = RequestBody.create(MediaType.parse(&quot;text/plain&quot;), base64EncodedJpegImage);</span>
+
+<span class="fc" id="L306">        logger.trace(&quot;Constructing HTTP call to upload a cover image to a playlist.&quot;);</span>
+<span class="fc" id="L307">        Call&lt;Void&gt; httpCall = playlistService.uploadCoverImageToPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, requestBody);</span>
+
+        try {
+<span class="fc" id="L310">            logger.info(&quot;Executing HTTP call to upload a cover image to a playlist.&quot;);</span>
+<span class="fc" id="L311">            logger.debug(&quot;Uploading cover image to playlist {}&quot;, playlistId);</span>
+<span class="fc" id="L312">            logger.debug(&quot;Base64 encoded jpeg image data: {}&quot;, base64EncodedJpegImage);</span>
+<span class="fc" id="L313">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L314">            Response&lt;Void&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L316">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.ACCEPTED);</span>
+
+<span class="fc" id="L318">            logger.info(&quot;Cover image has been accepted by Spotify&quot;);</span>
+<span class="fc" id="L319">        } catch (IOException ex) {</span>
+<span class="fc" id="L320">            logger.error(&quot;HTTP request to upload cover image.&quot;);</span>
+<span class="fc" id="L321">            throw new HttpRequestFailedException(ex.getMessage());</span>
+<span class="fc" id="L322">        }</span>
+<span class="fc" id="L323">    }</span>
+
+    @Override
+    public Snapshot deleteItemsFromPlaylist(String playlistId, DeleteItemsPlaylistRequestBody items) {
+<span class="fc bfc" id="L327" title="All 4 branches covered.">        if (playlistId == null || playlistId.isEmpty()) {</span>
+<span class="fc" id="L328">            final String errorMessage = &quot;Playlist id is empty!&quot;;</span>
+<span class="fc" id="L329">            logger.error(errorMessage);</span>
+<span class="fc" id="L330">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="pc bpc" id="L333" title="1 of 4 branches missed.">        if (items.getSnapshotId() != null &amp;&amp; items.getSnapshotId().isEmpty()) {</span>
+<span class="fc" id="L334">            logger.warn(&quot;An empty snapshot id was passed in. The snapshot id has now been set to NULL.&quot;);</span>
+<span class="fc" id="L335">            items.setSnapshotId(null);</span>
+        }
+
+<span class="fc" id="L338">        logger.trace(&quot;Constructing HTTP call to remove items from a playlist.&quot;);</span>
+<span class="fc" id="L339">        Call&lt;Snapshot&gt; httpCall = playlistService.deleteItemsFromPlaylist(&quot;Bearer &quot; + this.accessToken, playlistId, items);</span>
+
+        try {
+<span class="fc" id="L342">            logger.info(&quot;Executing HTTP call to remove items from a playlist.&quot;);</span>
+<span class="fc" id="L343">            logger.debug(&quot;Removing items from playlist {} with snapshot id {}&quot;, playlistId, items.getSnapshotId());</span>
+<span class="fc" id="L344">            logger.debug(&quot;Removing the following items {}&quot;, items);</span>
+<span class="fc" id="L345">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L346">            Response&lt;Snapshot&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L348">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L350">            logger.info(&quot;Items have been successfully removed from the playlist&quot;);</span>
+<span class="fc" id="L351">            return response.body();</span>
+<span class="fc" id="L352">        } catch (IOException ex) {</span>
+<span class="fc" id="L353">            logger.error(&quot;HTTP request to remove items from playlist has failed&quot;);</span>
+<span class="fc" id="L354">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+
+    private void validateParametersReorderFunction(String playlistId, ReorderPlaylistItemsRequestBody requestBody) {
+<span class="fc bfc" id="L359" title="All 4 branches covered.">        if (playlistId == null || playlistId.isEmpty()) {</span>
+<span class="fc" id="L360">            final String errorMessage = &quot;Playlist id can not be empty!&quot;;</span>
+<span class="fc" id="L361">            logger.error(errorMessage);</span>
+<span class="fc" id="L362">            throw new IllegalArgumentException(errorMessage);</span>
+        }
+
+<span class="pc bpc" id="L365" title="1 of 4 branches missed.">        if (requestBody.getSnapshotId() != null &amp;&amp; requestBody.getSnapshotId().isEmpty()) {</span>
+<span class="fc" id="L366">            logger.warn(&quot;An empty snapshot id was passed in. The snapshot id has now been set to NULL.&quot;);</span>
+<span class="fc" id="L367">            requestBody.setSnapshotId(null);</span>
+        }
+<span class="fc" id="L369">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

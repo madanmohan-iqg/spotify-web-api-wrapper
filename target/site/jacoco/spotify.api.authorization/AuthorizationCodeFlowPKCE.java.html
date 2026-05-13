@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthorizationCodeFlowPKCE.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.authorization</a> &gt; <span class="el_source">AuthorizationCodeFlowPKCE.java</span></div><h1>AuthorizationCodeFlowPKCE.java</h1><pre class="source lang-java linenums">package spotify.api.authorization;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import spotify.api.enums.AuthorizationScope;
+import spotify.config.ApiUrl;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * This class constructs the URL needed for the first step in the Authorization Code Flow PKCE.
+ * Executing this step should result in a code that can be used to retrieve an access and refresh token.
+ * &lt;p&gt;
+ * For more information see: @see &lt;a href=&quot;https://developer.spotify.com/documentation/general/guides/authorization-guide/#authorization-code-flow-with-proof-key-for-code-exchange-pkce&quot;&gt;Authorization Code Flow (PKCE)&lt;/a&gt;
+ *
+ * @author Jiankai Zheng (jk.zheng@hotmail.com)
+ * @since 1.5.0
+ */
+public class AuthorizationCodeFlowPKCE {
+<span class="fc" id="L21">    private final Logger logger = LoggerFactory.getLogger(AuthorizationCodeFlowPKCE.class);</span>
+    private String clientId;
+    private String responseType;
+    private String redirectUri;
+    private String state;
+    private List&lt;AuthorizationScope&gt; scopes;
+    private String codeChallengeMethod;
+    private String codeChallenge;
+
+<span class="fc" id="L30">    private AuthorizationCodeFlowPKCE() {</span>
+<span class="fc" id="L31">    }</span>
+
+    /**
+     * Constructs a url for the first step in the authorization PKCE code flow
+     *
+     * @return constructed url to be used to authorize access and retrieve a code
+     */
+    public String constructUrl() {
+<span class="fc" id="L39">        final String scopesWithSpaceDelimiter = this.scopes.stream()</span>
+<span class="fc" id="L40">                .map(String::valueOf)</span>
+<span class="fc" id="L41">                .collect(Collectors.joining(&quot; &quot;));</span>
+
+<span class="fc" id="L43">        final String constructedUrl = ApiUrl.ACCOUNTS_URL_HTTPS + &quot;/authorize?&quot; +</span>
+                &quot;client_id=&quot; + clientId +
+                &quot;&amp;response_type=&quot; + responseType +
+                &quot;&amp;redirect_uri=&quot; + redirectUri +
+                &quot;&amp;scope=&quot; + scopesWithSpaceDelimiter +
+                &quot;&amp;state=&quot; + state +
+                &quot;&amp;code_challenge_method=&quot; + codeChallengeMethod +
+                &quot;&amp;code_challenge=&quot; + codeChallenge;
+
+<span class="fc" id="L52">        logger.trace(&quot;Constructing url for authorization PKCE code flow&quot;);</span>
+<span class="fc" id="L53">        logger.debug(&quot;Constructed url: {}.&quot;, constructedUrl);</span>
+<span class="fc" id="L54">        return constructedUrl;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L59">        return &quot;AuthorizationCodeFlowPKCE{&quot; +</span>
+                &quot;clientId='&quot; + clientId + '\'' +
+                &quot;, responseType='&quot; + responseType + '\'' +
+                &quot;, redirectUri='&quot; + redirectUri + '\'' +
+                &quot;, state='&quot; + state + '\'' +
+                &quot;, scopes=&quot; + scopes +
+                &quot;, codeChallengeMethod='&quot; + codeChallengeMethod + '\'' +
+                &quot;, codeChallenge='&quot; + codeChallenge + '\'' +
+                '}';
+    }
+
+    /**
+     * Builder for constructing an {@link AuthorizationCodeFlowPKCE} object.
+     */
+<span class="fc" id="L73">    public static class Builder {</span>
+<span class="fc" id="L74">        private final Logger logger = LoggerFactory.getLogger(AuthorizationCodeFlowPKCE.Builder.class);</span>
+        private String clientId;
+        private String responseType;
+        private String redirectUri;
+        private String state;
+        private List&lt;AuthorizationScope&gt; scopes;
+        private String codeChallengeMethod;
+        private String codeChallenge;
+
+        public AuthorizationCodeFlowPKCE.Builder setClientId(String clientId) {
+<span class="fc" id="L84">            this.clientId = clientId;</span>
+
+<span class="fc" id="L86">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setResponseType(String responseType) {
+<span class="fc" id="L90">            this.responseType = responseType;</span>
+
+<span class="fc" id="L92">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setRedirectUri(String redirectUri) {
+<span class="fc" id="L96">            this.redirectUri = redirectUri;</span>
+
+<span class="fc" id="L98">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setScopes(List&lt;AuthorizationScope&gt; scopes) {
+<span class="fc" id="L102">            this.scopes = scopes;</span>
+
+<span class="fc" id="L104">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setCodeChallengeMethod(String codeChallengeMethod) {
+<span class="fc" id="L108">            this.codeChallengeMethod = codeChallengeMethod;</span>
+
+<span class="fc" id="L110">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setCodeChallenge(String codeChallenge) {
+<span class="fc" id="L114">            this.codeChallenge = codeChallenge;</span>
+
+<span class="fc" id="L116">            return this;</span>
+        }
+
+        public AuthorizationCodeFlowPKCE.Builder setState(String state) {
+<span class="fc" id="L120">            this.state = state;</span>
+
+<span class="fc" id="L122">            return this;</span>
+        }
+
+        /**
+         * Build {@link AuthorizationCodeFlowPKCE}.
+         *
+         * @return the authorization PKCE code flow
+         */
+        public AuthorizationCodeFlowPKCE build() {
+<span class="fc" id="L131">            logger.trace(&quot;Constructing AuthorizationCodeFlowPKCE object.&quot;);</span>
+<span class="fc" id="L132">            AuthorizationCodeFlowPKCE authorizationCodeFlowPKCE = new AuthorizationCodeFlowPKCE();</span>
+<span class="fc" id="L133">            authorizationCodeFlowPKCE.clientId = this.clientId;</span>
+<span class="fc" id="L134">            authorizationCodeFlowPKCE.responseType = this.responseType;</span>
+<span class="fc" id="L135">            authorizationCodeFlowPKCE.redirectUri = this.redirectUri;</span>
+<span class="fc" id="L136">            authorizationCodeFlowPKCE.state = this.state;</span>
+<span class="fc" id="L137">            authorizationCodeFlowPKCE.scopes = this.scopes;</span>
+<span class="fc" id="L138">            authorizationCodeFlowPKCE.codeChallengeMethod = this.codeChallengeMethod;</span>
+<span class="fc" id="L139">            authorizationCodeFlowPKCE.codeChallenge = this.codeChallenge;</span>
+
+<span class="fc" id="L141">            logger.trace(&quot;AuthorizationCodeFlowPKCE successfully constructed.&quot;);</span>
+<span class="fc" id="L142">            logger.debug(String.valueOf(authorizationCodeFlowPKCE));</span>
+<span class="fc" id="L143">            return authorizationCodeFlowPKCE;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MarketApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">MarketApiRetrofit.java</span></div><h1>MarketApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import java.io.IOException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.MarketApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.markets.MarketFull;
+import spotify.retrofit.services.MarketService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+
+
+public class MarketApiRetrofit implements MarketApi {
+<span class="fc" id="L20">    private final Logger logger = LoggerFactory.getLogger(MarketApiRetrofit.class);</span>
+    private final String accessToken;
+    private final MarketService marketService;
+
+    public MarketApiRetrofit(final String accessToken) {
+<span class="fc" id="L25">        this(accessToken, RetrofitHttpServiceFactory.getMarketService());</span>
+<span class="fc" id="L26">    }</span>
+
+<span class="fc" id="L28">    public MarketApiRetrofit(final String accessToken, final MarketService marketService) {</span>
+<span class="fc" id="L29">        this.accessToken = accessToken;</span>
+<span class="fc" id="L30">        this.marketService = marketService;</span>
+<span class="fc" id="L31">    }</span>
+
+    @Override
+    public MarketFull getMarkets(){
+<span class="fc" id="L35">        logger.trace(&quot;Constructing HTTP call to fetch markets.&quot;);</span>
+<span class="fc" id="L36">        Call&lt;MarketFull&gt; httpCall = marketService.getMarkets(&quot;Bearer &quot; + this.accessToken);</span>
+
+        try {
+<span class="fc" id="L39">            logger.info(&quot;Executing HTTP call to fetch markets.&quot;);</span>
+<span class="fc" id="L40">            logger.debug(&quot;Fetching markets....&quot;);</span>
+<span class="fc" id="L41">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L42">            Response&lt;MarketFull&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L44">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L46">            logger.info(&quot;Markets fetched successfully.&quot;);</span>
+<span class="fc" id="L47">            return response.body();</span>
+
+<span class="fc" id="L49">        } catch (IOException ex) {</span>
+<span class="fc" id="L50">            logger.error(&quot;HTTP request to fetch requested markets has failed.&quot;);</span>
+<span class="fc" id="L51">            throw new HttpRequestFailedException(ex.getMessage());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

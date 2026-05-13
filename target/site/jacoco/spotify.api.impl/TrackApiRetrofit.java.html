@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TrackApiRetrofit.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.impl</a> &gt; <span class="el_source">TrackApiRetrofit.java</span></div><h1>TrackApiRetrofit.java</h1><pre class="source lang-java linenums">package spotify.api.impl;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Call;
+import retrofit2.Response;
+import spotify.api.enums.HttpStatusCode;
+import spotify.api.interfaces.TrackApi;
+import spotify.exceptions.HttpRequestFailedException;
+import spotify.factories.RetrofitHttpServiceFactory;
+import spotify.models.audio.AudioAnalysis;
+import spotify.models.audio.AudioFeatures;
+import spotify.models.audio.AudioFeaturesCollection;
+import spotify.models.tracks.TrackFull;
+import spotify.models.tracks.TrackFullCollection;
+import spotify.retrofit.services.TrackService;
+import spotify.utils.LoggingUtil;
+import spotify.utils.ResponseChecker;
+import spotify.utils.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+
+public class TrackApiRetrofit implements TrackApi {
+<span class="fc" id="L26">    private final Logger logger = LoggerFactory.getLogger(TrackApiRetrofit.class);</span>
+    private final String accessToken;
+    private final TrackService trackService;
+
+    public TrackApiRetrofit(final String accessToken) {
+<span class="fc" id="L31">        this(accessToken, RetrofitHttpServiceFactory.getTrackService());</span>
+
+<span class="fc" id="L33">    }</span>
+
+<span class="fc" id="L35">    public TrackApiRetrofit(final String accessToken, final TrackService trackService) {</span>
+<span class="fc" id="L36">        this.accessToken = accessToken;</span>
+<span class="fc" id="L37">        this.trackService = trackService;</span>
+<span class="fc" id="L38">    }</span>
+
+    @Override
+    public TrackFull getTrack(String trackId, Map&lt;String, String&gt; options) {
+<span class="fc" id="L42">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L44">        logger.trace(&quot;Constructing HTTP call to fetch a track.&quot;);</span>
+<span class="fc" id="L45">        Call&lt;TrackFull&gt; httpCall = trackService.getTrack(&quot;Bearer &quot; + this.accessToken, trackId, options);</span>
+
+        try {
+<span class="fc" id="L48">            logger.info(&quot;Executing HTTP call to fetch a track.&quot;);</span>
+<span class="fc" id="L49">            logger.debug(&quot;Fetching track {} with following values: {}.&quot;, trackId, options);</span>
+<span class="fc" id="L50">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L51">            Response&lt;TrackFull&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L53">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L55">            logger.info(&quot;Track has been successfully fetched.&quot;);</span>
+<span class="fc" id="L56">            return response.body();</span>
+<span class="fc" id="L57">        } catch (IOException e) {</span>
+<span class="fc" id="L58">            logger.error(&quot;Fetching track has failed.&quot;);</span>
+<span class="fc" id="L59">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public TrackFullCollection getTracks(List&lt;String&gt; listOfTrackIds, Map&lt;String, String&gt; options) {
+<span class="fc" id="L65">        validateTrackListSizeAndThrowIfExceeded(listOfTrackIds, 50);</span>
+<span class="fc" id="L66">        options = ValidatorUtil.optionsValueCheck(options);</span>
+
+<span class="fc" id="L68">        String trackIds = String.join(&quot;,&quot;, listOfTrackIds);</span>
+
+<span class="fc" id="L70">        logger.trace(&quot;Constructing HTTP call to fetch multiple tracks.&quot;);</span>
+<span class="fc" id="L71">        Call&lt;TrackFullCollection&gt; httpCall = trackService.getTracks(&quot;Bearer &quot; + this.accessToken, trackIds, options);</span>
+
+        try {
+<span class="fc" id="L74">            logger.info(&quot;Executing HTTP call to fetch multiple tracks.&quot;);</span>
+<span class="fc" id="L75">            logger.debug(&quot;Fetching following tracks: {} with following values: {}.&quot;, trackIds, options);</span>
+<span class="fc" id="L76">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L77">            Response&lt;TrackFullCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L79">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L81">            logger.info(&quot;Tracks have been successfully fetched.&quot;);</span>
+<span class="fc" id="L82">            return response.body();</span>
+<span class="fc" id="L83">        } catch (IOException e) {</span>
+<span class="fc" id="L84">            logger.error(&quot;Fetching tracks has failed.&quot;);</span>
+<span class="fc" id="L85">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public AudioFeatures getTrackAudioFeatures(String trackId) {
+<span class="fc" id="L91">        logger.trace(&quot;Constructing HTTP call to fetch audio features.&quot;);</span>
+<span class="fc" id="L92">        Call&lt;AudioFeatures&gt; httpCall = trackService.getTrackAudioFeatures(&quot;Bearer &quot; + this.accessToken, trackId);</span>
+
+        try {
+<span class="fc" id="L95">            logger.info(&quot;Executing HTTP call to fetch multiple track audio features.&quot;);</span>
+<span class="fc" id="L96">            logger.debug(&quot;Fetching track {} audio features.&quot;, trackId);</span>
+<span class="fc" id="L97">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L98">            Response&lt;AudioFeatures&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L100">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L102">            logger.info(&quot;Track audio features has been successfully fetched.&quot;);</span>
+<span class="fc" id="L103">            return response.body();</span>
+<span class="fc" id="L104">        } catch (IOException e) {</span>
+<span class="fc" id="L105">            logger.error(&quot;Fetching track audio features has failed.&quot;);</span>
+<span class="fc" id="L106">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public AudioFeaturesCollection getTracksAudioFeatures(List&lt;String&gt; listOfTrackIds) {
+<span class="fc" id="L112">        validateTrackListSizeAndThrowIfExceeded(listOfTrackIds, 100);</span>
+
+<span class="fc" id="L114">        String trackIds = String.join(&quot;,&quot;, listOfTrackIds);</span>
+
+<span class="fc" id="L116">        logger.trace(&quot;Constructing HTTP call to fetch audio features.&quot;);</span>
+<span class="fc" id="L117">        Call&lt;AudioFeaturesCollection&gt; httpCall = trackService.getTracksAudioFeatures(&quot;Bearer &quot; + this.accessToken, trackIds);</span>
+
+        try {
+<span class="fc" id="L120">            logger.info(&quot;Executing HTTP call to fetch track audio features.&quot;);</span>
+<span class="fc" id="L121">            logger.debug(&quot;Fetching following tracks: {} audio features.&quot;, trackIds);</span>
+<span class="fc" id="L122">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L123">            Response&lt;AudioFeaturesCollection&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L125">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L127">            logger.info(&quot;Track audio features has been successfully fetched.&quot;);</span>
+<span class="fc" id="L128">            return response.body();</span>
+<span class="fc" id="L129">        } catch (IOException e) {</span>
+<span class="fc" id="L130">            logger.error(&quot;Fetching track audio features has failed.&quot;);</span>
+<span class="fc" id="L131">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    @Override
+    public AudioAnalysis getTrackAudioAnalysis(String trackId) {
+<span class="fc" id="L137">        logger.trace(&quot;Constructing HTTP call to fetch audio analysis.&quot;);</span>
+<span class="fc" id="L138">        Call&lt;AudioAnalysis&gt; httpCall = trackService.getTrackAudioAnalysis(&quot;Bearer &quot; + this.accessToken, trackId);</span>
+
+        try {
+<span class="fc" id="L141">            logger.info(&quot;Executing HTTP call to fetch audio analysis for track {}.&quot;, trackId);</span>
+<span class="fc" id="L142">            LoggingUtil.logHttpCall(logger, httpCall);</span>
+<span class="fc" id="L143">            Response&lt;AudioAnalysis&gt; response = httpCall.execute();</span>
+
+<span class="fc" id="L145">            ResponseChecker.throwIfRequestHasNotBeenFulfilledCorrectly(response, HttpStatusCode.OK);</span>
+
+<span class="fc" id="L147">            logger.info(&quot;Track audio analysis has been successfully fetched.&quot;);</span>
+<span class="fc" id="L148">            return response.body();</span>
+<span class="fc" id="L149">        } catch (IOException e) {</span>
+<span class="fc" id="L150">            logger.error(&quot;Fetching track audio analysis has failed.&quot;);</span>
+<span class="fc" id="L151">            throw new HttpRequestFailedException(e.getMessage());</span>
+        }
+    }
+
+    private void validateTrackListSizeAndThrowIfExceeded(List&lt;String&gt; listOfTrackIds, int maximumAmountOfTrackIdsAllowed) {
+<span class="fc" id="L156">        final int listSize = listOfTrackIds.size();</span>
+
+<span class="fc bfc" id="L158" title="All 2 branches covered.">        if (listSize &gt; maximumAmountOfTrackIdsAllowed) {</span>
+<span class="fc" id="L159">            logger.error(&quot;The list of track ids has exceeded the maximum allowed amount!&quot;);</span>
+<span class="fc" id="L160">            throw new IllegalArgumentException(String.format(</span>
+                    &quot;The maximum amount of track ids allowed is %d! You have %d.&quot;,
+<span class="fc" id="L162">                    maximumAmountOfTrackIdsAllowed,</span>
+<span class="fc" id="L163">                    listSize));</span>
+        }
+<span class="fc" id="L165">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

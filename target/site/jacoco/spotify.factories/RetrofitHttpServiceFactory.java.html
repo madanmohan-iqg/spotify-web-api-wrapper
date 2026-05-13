@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RetrofitHttpServiceFactory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.factories</a> &gt; <span class="el_source">RetrofitHttpServiceFactory.java</span></div><h1>RetrofitHttpServiceFactory.java</h1><pre class="source lang-java linenums">package spotify.factories;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import retrofit2.Retrofit;
+import spotify.config.ApiUrl;
+import spotify.retrofit.services.*;
+
+<span class="nc" id="L9">public class RetrofitHttpServiceFactory {</span>
+    private static final String API_BASE_URL_HTTPS_WITH_VERSION = ApiUrl.API_URL_HTTPS + ApiUrl.VERSION;
+<span class="fc" id="L11">    private static final Logger logger = LoggerFactory.getLogger(RetrofitHttpServiceFactory.class);</span>
+
+    public static AlbumService getAlbumService() {
+<span class="fc" id="L14">        return getRetrofitHttpService(AlbumService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static ArtistService getArtistService() {
+<span class="fc" id="L18">        return getRetrofitHttpService(ArtistService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static AuthorizationCodeFlowService getAuthorizationCodeFlowService() {
+<span class="nc" id="L22">        return getRetrofitHttpService(AuthorizationCodeFlowService.class, ApiUrl.ACCOUNTS_URL_HTTPS);</span>
+    }
+
+    public static BrowseService getBrowseService() {
+<span class="fc" id="L26">        return getRetrofitHttpService(BrowseService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static ClientCredentialsFlowService getClientCredentialsFlowService() {
+<span class="nc" id="L30">        return getRetrofitHttpService(ClientCredentialsFlowService.class, ApiUrl.ACCOUNTS_URL_HTTPS);</span>
+    }
+
+    public static EpisodeService getEpisodeService() {
+<span class="fc" id="L34">        return getRetrofitHttpService(EpisodeService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static ShowService getShowService() {
+<span class="fc" id="L38">        return getRetrofitHttpService(ShowService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static TrackService getTrackService() {
+<span class="fc" id="L42">        return getRetrofitHttpService(TrackService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static UserService getUserService() {
+<span class="fc" id="L46">        return getRetrofitHttpService(UserService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static FollowService getFollowService() {
+<span class="fc" id="L50">        return getRetrofitHttpService(FollowService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static LibraryService getLibraryService() {
+<span class="fc" id="L54">        return getRetrofitHttpService(LibraryService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static PlaylistService getPlaylistService() {
+<span class="fc" id="L58">        Retrofit httpClient = RetrofitClientFactory.getRetrofitClientWithAbstractPlayableObjectDeserializer(API_BASE_URL_HTTPS_WITH_VERSION);</span>
+
+<span class="fc" id="L60">        return httpClient.create(PlaylistService.class);</span>
+    }
+
+    public static PersonalizationService getPersonalizationService() {
+<span class="fc" id="L64">        return getRetrofitHttpService(PersonalizationService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    public static PlayerService getPlayerService() {
+<span class="fc" id="L68">        Retrofit httpClient = RetrofitClientFactory.getRetrofitClientWithAbstractPlayableObjectDeserializer(API_BASE_URL_HTTPS_WITH_VERSION);</span>
+
+<span class="fc" id="L70">        return httpClient.create(PlayerService.class);</span>
+    }
+
+    public static SearchService getSearchService() {
+<span class="fc" id="L74">        return getRetrofitHttpService(SearchService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+
+    private static &lt;T&gt; T getRetrofitHttpService(final Class&lt;T&gt; serviceClassToBeCreatedFor, final String baseUrl) {
+<span class="fc" id="L78">        logger.trace(&quot;Requesting Retrofit HTTP client for {}&quot;, serviceClassToBeCreatedFor);</span>
+<span class="fc" id="L79">        Retrofit httpClient = RetrofitClientFactory.getRetrofitClient(baseUrl);</span>
+
+<span class="fc" id="L81">        return httpClient.create(serviceClassToBeCreatedFor);</span>
+    }
+
+    public static MarketService getMarketService() {
+<span class="fc" id="L85">        return getRetrofitHttpService(MarketService.class, API_BASE_URL_HTTPS_WITH_VERSION);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>

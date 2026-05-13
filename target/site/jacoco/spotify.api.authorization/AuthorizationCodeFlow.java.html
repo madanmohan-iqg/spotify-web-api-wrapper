@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthorizationCodeFlow.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Spotify Web API Java Wrapper</a> &gt; <a href="index.source.html" class="el_package">spotify.api.authorization</a> &gt; <span class="el_source">AuthorizationCodeFlow.java</span></div><h1>AuthorizationCodeFlow.java</h1><pre class="source lang-java linenums">package spotify.api.authorization;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import spotify.api.enums.AuthorizationScope;
+import spotify.config.ApiUrl;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/**
+ * This class constructs the URL needed for the first step in the Authorization Code Flow.
+ * Executing this step should result in a code that can be used to retrieve an access and refresh token.
+ * &lt;p&gt;
+ * For more information see: @see &lt;a href=&quot;https://developer.spotify.com/documentation/general/guides/authorization-guide/#authorization-code-flow&quot;&gt;Authorization Code Flow&lt;/a&gt;
+ *
+ * @author Jiankai Zheng
+ * @since 1.0.0
+ */
+public class AuthorizationCodeFlow {
+<span class="fc" id="L21">    private final Logger logger = LoggerFactory.getLogger(AuthorizationCodeFlow.class);</span>
+    private String clientId;
+    private String responseType;
+    private String redirectUri;
+    private String state;
+    private List&lt;AuthorizationScope&gt; scopes;
+    private boolean showDialog;
+
+<span class="fc" id="L29">    private AuthorizationCodeFlow() {</span>
+<span class="fc" id="L30">    }</span>
+
+    /**
+     * Constructs a url for the first step in the authorization code flow
+     *
+     * @return constructed url to be used to authorize access and retrieve a code
+     */
+    public String constructUrl() {
+<span class="fc" id="L38">        final String scopesWithSpaceDelimiter = this.scopes.stream()</span>
+<span class="fc" id="L39">                .map(String::valueOf)</span>
+<span class="fc" id="L40">                .collect(Collectors.joining(&quot; &quot;));</span>
+
+<span class="fc" id="L42">        final String constructedUrl = ApiUrl.ACCOUNTS_URL_HTTPS + &quot;/authorize?&quot; +</span>
+                &quot;client_id=&quot; + clientId +
+                &quot;&amp;response_type=&quot; + responseType +
+                &quot;&amp;redirect_uri=&quot; + redirectUri +
+                &quot;&amp;scope=&quot; + scopesWithSpaceDelimiter +
+                &quot;&amp;state=&quot; + state +
+                &quot;&amp;show_dialog=&quot; + showDialog;
+
+<span class="fc" id="L50">        logger.trace(&quot;Constructing url for authorization code flow&quot;);</span>
+<span class="fc" id="L51">        logger.debug(&quot;Constructed url: {}.&quot;, constructedUrl);</span>
+<span class="fc" id="L52">        return constructedUrl;</span>
+    }
+
+    /**
+     * Builder for constructing an {@link AuthorizationCodeFlow} object.
+     */
+<span class="fc" id="L58">    public static class Builder {</span>
+<span class="fc" id="L59">        private final Logger logger = LoggerFactory.getLogger(Builder.class);</span>
+        private String clientId;
+        private String responseType;
+        private String redirectUri;
+        private String state;
+        private List&lt;AuthorizationScope&gt; scopes;
+        private boolean showDialog;
+
+        public Builder setClientId(String clientId) {
+<span class="fc" id="L68">            this.clientId = clientId;</span>
+
+<span class="fc" id="L70">            return this;</span>
+        }
+
+        public Builder setResponseType(String responseType) {
+<span class="fc" id="L74">            this.responseType = responseType;</span>
+
+<span class="fc" id="L76">            return this;</span>
+        }
+
+        public Builder setRedirectUri(String redirectUri) {
+<span class="fc" id="L80">            this.redirectUri = redirectUri;</span>
+
+<span class="fc" id="L82">            return this;</span>
+        }
+
+        public Builder setState(String state) {
+<span class="fc" id="L86">            this.state = state;</span>
+
+<span class="fc" id="L88">            return this;</span>
+        }
+
+        public Builder setScopes(List&lt;AuthorizationScope&gt; scopes) {
+<span class="fc" id="L92">            this.scopes = scopes;</span>
+
+<span class="fc" id="L94">            return this;</span>
+        }
+
+        public Builder setShowDialog(boolean showDialog) {
+<span class="fc" id="L98">            this.showDialog = showDialog;</span>
+
+<span class="fc" id="L100">            return this;</span>
+        }
+
+        /**
+         * Build {@link AuthorizationCodeFlow} object.
+         *
+         * @return the authorization code flow
+         */
+        public AuthorizationCodeFlow build() {
+<span class="fc" id="L109">            logger.trace(&quot;Constructing AuthorizationCodeFlow object.&quot;);</span>
+<span class="fc" id="L110">            AuthorizationCodeFlow authorizationCodeFlow = new AuthorizationCodeFlow();</span>
+<span class="fc" id="L111">            authorizationCodeFlow.clientId = this.clientId;</span>
+<span class="fc" id="L112">            authorizationCodeFlow.responseType = this.responseType;</span>
+<span class="fc" id="L113">            authorizationCodeFlow.redirectUri = this.redirectUri;</span>
+<span class="fc" id="L114">            authorizationCodeFlow.state = this.state;</span>
+<span class="fc" id="L115">            authorizationCodeFlow.scopes = this.scopes;</span>
+<span class="fc" id="L116">            authorizationCodeFlow.showDialog = this.showDialog;</span>
+
+<span class="fc" id="L118">            logger.trace(&quot;AuthorizationCodeFlow successfully constructed.&quot;);</span>
+<span class="fc" id="L119">            logger.debug(String.valueOf(authorizationCodeFlow));</span>
+<span class="fc" id="L120">            return authorizationCodeFlow;</span>
+        }
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L126">        return &quot;AuthorizationCodeFlow{&quot; +</span>
+                &quot;clientId='&quot; + clientId + '\'' +
+                &quot;, responseType='&quot; + responseType + '\'' +
+                &quot;, redirectUri='&quot; + redirectUri + '\'' +
+                &quot;, state='&quot; + state + '\'' +
+                &quot;, scopes=&quot; + scopes +
+                &quot;, showDialog=&quot; + showDialog +
+                '}';
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>
